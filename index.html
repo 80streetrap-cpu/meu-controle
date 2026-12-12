@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MEU CONTROLE 💰</title>
+<meta name="theme-color" content="#101018">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #fff; min-height: 100vh; position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2;
+    background-image: var(--bgimg, none); background-size: cover; background-position: center;
+    background-color: #14141d;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(8,8,14,.52), rgba(8,8,14,.68));
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 40px; }
+  h1 { text-align: center; font-size: 30px; margin: 6px 0 2px; letter-spacing: 1px; text-transform: uppercase; }
+  .nameArea { text-align: center; margin: 4px 0 10px; min-height: 34px; }
+  .ownerName { font-size: 19px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; vertical-align: middle; }
+  .dotsBtn { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); color: #fff;
+    border-radius: 999px; width: 30px; height: 30px; font-size: 15px; cursor: pointer; vertical-align: middle; margin-left: 6px; }
+  .nomeBtn { background: rgba(255,255,255,.92); color: #111; border: none; border-radius: 999px;
+    padding: 8px 26px; font-size: 15px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+  .lockBar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0 4px; }
+  .smallBtn { background: rgba(20,20,28,.82); color: #fff; border: 1px solid rgba(255,255,255,.28);
+    border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
+  .monthNav { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 12px; }
+  .monthNav .mTitle { font-size: 21px; font-weight: 700; text-transform: capitalize; }
+  .navBtn { background: rgba(20,20,28,.85); border: 1px solid rgba(255,255,255,.25); color: #fff;
+    width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+  .cards { display: flex; gap: 12px; }
+  .card { flex: 1; border-radius: 16px; padding: 14px 16px; min-width: 0; }
+  .card.ganho { background: rgba(21,128,61,.92); }
+  .card.gasto { background: rgba(185,28,28,.92); }
+  .card .lbl { font-size: 14px; font-weight: 700; letter-spacing: .5px; opacity: .95; text-transform: uppercase; }
+  .card .val { font-size: 27px; font-weight: 800; margin-top: 4px; word-break: break-all; }
+  .saldo { text-align: center; font-size: 17px; margin: 14px 0 4px; }
+  .saldo b.pos { color: #4ade80; } .saldo b.neg { color: #f87171; }
+  .bigBtns { display: flex; gap: 12px; margin: 12px 0 6px; }
+  .bigBtn { flex: 1; border: none; border-radius: 999px; padding: 15px 10px; font-size: 18px; font-weight: 700; color: #fff; cursor: pointer; }
+  .bigBtn.ganho { background: #16a34a; } .bigBtn.gasto { background: #dc2626; }
+  h2.sec { font-size: 17px; margin: 22px 0 8px; }
+  .bdRow { display: flex; align-items: center; gap: 8px; padding: 5px 2px; font-size: 16px; }
+  .bdRow .nm { text-transform: uppercase; font-weight: 600; letter-spacing: .3px; }
+  .bdRow .vl { margin-left: auto; font-weight: 700; }
+  .bdRow .vl.gasto { color: #f87171; } .bdRow .vl.ganho { color: #4ade80; }
+  .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; flex: none; }
+  .empty { opacity: .75; font-size: 15px; padding: 6px 2px; }
+  .chartWrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .legend { width: 100%; }
+  .txList { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.22); }
+  .txRow { display: grid; grid-template-columns: 1fr 3.1rem 8.6rem 2rem; align-items: center;
+    padding: 9px 10px; column-gap: 6px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,.28); }
+  .txRow:last-child { border-bottom: none; }
+  .txRow:nth-child(odd) { background: rgba(255,255,255,.20); }
+  .txRow:nth-child(even) { background: rgba(0,0,0,.38); }
+  .txRow .cat { text-transform: uppercase; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .txRow .dt { text-align: right; opacity: .85; font-size: 14px; }
+  .txRow .vl { text-align: right; font-weight: 700; font-size: 15px; }
+  .txRow .vl.gasto { color: #fca5a5; } .txRow .vl.ganho { color: #86efac; }
+  .txRow .dots { background: transparent; border: none; color: #fff; font-size: 17px; cursor: pointer; padding: 2px; }
+  .txMenu { grid-column: 1 / -1; display: flex; gap: 8px; padding-top: 6px; }
+  .dangerBtn { background: #dc2626; color: #fff; border: none; border-radius: 999px; padding: 7px 18px; font-weight: 700; cursor: pointer; }
+  .ghostBtn { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+  .panel { background: rgba(18,18,26,.96); border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 16px; margin: 14px 0; }
+  .panel h3 { margin: 0 0 12px; font-size: 17px; }
+  .hidden { display: none !important; }
+  label.f { display: block; font-size: 14px; opacity: .85; margin: 10px 0 5px; }
+  input[type=text], input[type=number], input[type=password], input[type=color] {
+    width: 100%; background: #0c0c12; border: 1px solid rgba(255,255,255,.3); color: #fff;
+    border-radius: 10px; padding: 12px; font-size: 17px; }
+  input[type=color] { height: 48px; padding: 4px; }
+  .kindToggle { display: flex; gap: 10px; }
+  .kindToggle button { flex: 1; border-radius: 999px; padding: 12px; font-size: 16px; font-weight: 700; cursor: pointer;
+    background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.35); }
+  .kindToggle button.selG { background: #16a34a; border-color: #16a34a; }
+  .kindToggle button.selR { background: #dc2626; border-color: #dc2626; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chip { border: 2px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff;
+    border-radius: 999px; padding: 9px 14px; font-size: 15px; cursor: pointer; text-transform: uppercase; font-weight: 600; }
+  .chip.sel { background: #fff; color: #111; border-color: #fff; }
+  .chip.add { border-style: dashed; }
+  .formBtns { display: flex; gap: 10px; margin-top: 16px; }
+  .saveBtn { flex: 1; background: #fff; color: #111; border: none; border-radius: 999px; padding: 13px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .cancelBtn { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 13px 20px; font-size: 16px; cursor: pointer; }
+  .menuToggle { width: 100%; background: rgba(18,18,26,.94); color: #fff; border: 1px solid rgba(255,255,255,.22);
+    border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 700; text-align: left; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; letter-spacing: .5px; }
+  .catRow { display: flex; align-items: center; gap: 8px; padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .catRow .nm { text-transform: uppercase; font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .catRow .sp { margin-left: auto; display: flex; gap: 6px; flex: none; }
+  .miniBtn { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px; padding: 7px 12px; font-size: 14px; cursor: pointer; }
+  .miniBtn.red { color: #fca5a5; }
+  .addCatBtn { width: 100%; margin-top: 12px; background: rgba(255,255,255,.12); color: #fff;
+    border: 1px dashed rgba(255,255,255,.45); border-radius: 999px; padding: 11px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .photoBtns { display: flex; gap: 10px; margin-top: 26px; }
+  .photoBtns button { flex: 1; border-radius: 999px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .photoBtns .swap { background: #fff; color: #111; border: none; }
+  .photoBtns .rem { background: rgba(18,18,26,.9); color: #f87171; border: 1px solid rgba(255,255,255,.3); }
+  .hint { font-size: 13px; opacity: .7; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MEU CONTROLE 💰</h1>
+  <div class="nameArea" id="nameArea"></div>
+  <div class="lockBar" id="lockBar"></div>
+
+  <!-- Painel: nome -->
+  <div class="panel hidden" id="namePanel">
+    <h3>Seu nome</h3>
+    <label class="f">Nome (aparece em maiúsculas, centralizado)</label>
+    <input type="text" id="nameInput" maxlength="30" placeholder="Ex.: LOY">
+    <div class="formBtns">
+      <button class="saveBtn" id="nameSave">Salvar</button>
+      <button class="cancelBtn" id="nameClear">Apagar nome</button>
+      <button class="cancelBtn" id="nameCancel">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Painel: PIN -->
+  <div class="panel hidden" id="pinPanel">
+    <h3 id="pinTitle">PIN</h3>
+    <label class="f" id="pinLabel">Digite o PIN</label>
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="4 a 6 números">
+    <label class="f hidden" id="pinLabel2">Repita o PIN</label>
+    <input type="password" id="pinInput2" inputmode="numeric" maxlength="6" class="hidden" placeholder="Repita o PIN">
+    <div class="formBtns">
+      <button class="saveBtn" id="pinOk">Confirmar</button>
+      <button class="cancelBtn" id="pinCancel">Cancelar</button>
+    </div>
+    <p class="hint" id="pinMsg"></p>
+  </div>
+
+  <div class="monthNav">
+    <button class="navBtn" id="prevMonth" aria-label="Mês anterior">‹</button>
+    <div class="mTitle" id="monthTitle"></div>
+    <button class="navBtn" id="nextMonth" aria-label="Próximo mês">›</button>
+  </div>
+
+  <div class="cards">
+    <div class="card ganho"><div class="lbl">💰 Ganhos</div><div class="val" id="totGanho">US$ 0,00</div></div>
+    <div class="card gasto"><div class="lbl">💸 Gastos</div><div class="val" id="totGasto">US$ 0,00</div></div>
+  </div>
+  <div class="saldo" id="saldoLine"></div>
+
+  <div class="bigBtns">
+    <button class="bigBtn ganho" id="btnNewGanho">+ 💰 Ganho</button>
+    <button class="bigBtn gasto" id="btnNewGasto">+ 💸 Gasto</button>
+  </div>
+
+  <!-- Formulário de lançamento -->
+  <div class="panel hidden" id="txPanel">
+    <h3 id="txPanelTitle">Novo lançamento</h3>
+    <div class="kindToggle">
+      <button id="kindGanho">💰 Ganho</button>
+      <button id="kindGasto">💸 Gasto</button>
+    </div>
+    <label class="f">Valor (US$) 💵</label>
+    <input type="number" id="txAmount" inputmode="decimal" min="0" step="0.01" placeholder="0,00">
+    <label class="f">Categoria</label>
+    <div class="chips" id="txChips"></div>
+    <div class="hidden" id="quickCatBox" style="margin-top:12px">
+      <label class="f">Nome da nova categoria</label>
+      <input type="text" id="quickCatName" maxlength="24" placeholder="Ex.: TRANSPORTE">
+      <label class="f">Emoji</label>
+      <input type="text" id="quickCatEmoji" maxlength="4" placeholder="Ex.: 🚌">
+      <div class="formBtns">
+        <button class="saveBtn" id="quickCatCreate">Criar e usar aqui</button>
+        <button class="cancelBtn" id="quickCatCancel">Cancelar</button>
+      </div>
+    </div>
+    <div class="formBtns">
+      <button class="saveBtn" id="txSave">Salvar</button>
+      <button class="cancelBtn" id="txCancel">Cancelar</button>
+    </div>
+    <p class="hint">A data entra automática: hoje. Sem campo de descrição.</p>
+  </div>
+
+  <h2 class="sec">💸 Gastos por categoria</h2>
+  <div id="bdGasto"></div>
+  <h2 class="sec">💰 Ganhos por categoria</h2>
+  <div id="bdGanho"></div>
+
+  <h2 class="sec">📊 Gráfico de gastos</h2>
+  <div class="chartWrap">
+    <div id="pieBox"></div>
+    <div class="legend" id="pieLegend"></div>
+  </div>
+
+  <h2 class="sec" id="txListTitle">Lançamentos</h2>
+  <div class="txList" id="txList"></div>
+  <p class="hint">Toque em um lançamento para editar.</p>
+
+  <div style="margin-top:24px">
+    <button class="menuToggle" id="catMenuToggle"><span>🗂️ CATEGORIAS</span><span id="catMenuArrow">▸ Abrir</span></button>
+    <div class="panel hidden" id="catPanel" style="margin-top:10px">
+      <h3>💸 Categorias de gastos</h3>
+      <div id="catListGasto"></div>
+      <button class="addCatBtn" data-addcat="gasto">+ Adicionar categoria</button>
+      <h3 style="margin-top:22px">💰 Categorias de ganhos</h3>
+      <div id="catListGanho"></div>
+      <button class="addCatBtn" data-addcat="ganho">+ Adicionar categoria</button>
+
+      <div class="hidden" id="catFormBox" style="margin-top:16px">
+        <h3 id="catFormTitle">Nova categoria</h3>
+        <label class="f">Nome</label>
+        <input type="text" id="catFormName" maxlength="24">
+        <label class="f">Emoji</label>
+        <input type="text" id="catFormEmoji" maxlength="4">
+        <label class="f">Cor</label>
+        <input type="color" id="catFormColor" value="#3b82f6">
+        <div class="formBtns">
+          <button class="saveBtn" id="catFormSave">Salvar</button>
+          <button class="cancelBtn" id="catFormCancel">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="photoBtns">
+    <button class="swap" id="btnSwapPhoto">📷 Trocar a foto</button>
+    <button class="rem" id="btnRemovePhoto">Remover foto</button>
+  </div>
+  <input type="file" id="photoInput" accept="image/*" class="hidden">
+  <p class="hint">Seus dados ficam salvos neste aparelho (navegador).</p>
+</div>
+
+<script>
+"use strict";
+var LS_KEY = "meuControlePublicoV1";
+var DEFAULT_BG = "https://i.pinimg.com/736x/fc/f3/11/fcf311a8e7a1535d0588fb1176aca7ca.jpg";
+var MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+
+function defaultCats() {
+  return {
+    gasto: [
+      {name:"CARRO", emoji:"🚗", color:"#3b82f6"},
+      {name:"CASA", emoji:"🏠", color:"#14b8a6"},
+      {name:"ALIMENTAÇÃO", emoji:"🍽️", color:"#f97316"},
+      {name:"SAÚDE", emoji:"💊", color:"#ec4899"},
+      {name:"LAZER", emoji:"🎉", color:"#a855f7"},
+      {name:"BOLÃO", emoji:"⚽", color:"#eab308"},
+      {name:"BELEZA", emoji:"💄", color:"#f43f5e"},
+      {name:"OUTROS", emoji:"📦", color:"#6b7280"}
+    ],
+    ganho: [
+      {name:"SALÁRIO", emoji:"💰", color:"#22c55e"},
+      {name:"TRABALHO EXTRA", emoji:"💼", color:"#14b8a6"},
+      {name:"VENDA", emoji:"💵", color:"#84cc16"},
+      {name:"REEMBOLSO", emoji:"💸", color:"#8b5cf6"},
+      {name:"OUTROS", emoji:"📦", color:"#6b7280"}
+    ]
+  };
+}
+function defaultState() {
+  return { ownerName: "", pinHash: "", cats: defaultCats(), txs: [], customBg: "" };
+}
+var S;
+try { S = JSON.parse(localStorage.getItem(LS_KEY)) || defaultState(); }
+catch (e) { S = defaultState(); }
+if (!S.cats || !S.cats.gasto || !S.cats.ganho) S.cats = defaultCats();
+if (!Array.isArray(S.txs)) S.txs = [];
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { alert("Não coube no armazenamento do aparelho. Tente uma foto menor."); } }
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(n) { return "US$ " + Number(n || 0).toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function hashPin(p) { var h = 5381; for (var i = 0; i < p.length; i++) { h = ((h << 5) + h + p.charCodeAt(i)) >>> 0; } return "h" + h; }
+function todayStr() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function ddmm(iso) { var p = String(iso).split("-"); return p.length === 3 ? p[2] + "/" + p[1] : ""; }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+/* ---------- fundo ---------- */
+function applyBg() {
+  var url = S.customBg ? S.customBg : DEFAULT_BG;
+  document.body.style.setProperty("--bgimg", "url('" + url + "')");
+}
+$("btnSwapPhoto").addEventListener("click", function () { requireUnlock(function () { $("photoInput").click(); }); });
+$("btnRemovePhoto").addEventListener("click", function () {
+  requireUnlock(function () { S.customBg = ""; save(); applyBg(); });
+});
+$("photoInput").addEventListener("change", function () {
+  var f = this.files && this.files[0]; this.value = "";
+  if (!f) return;
+  var img = new Image();
+  img.onload = function () {
+    var max = 1080, w = img.width, h = img.height, sc = Math.min(1, max / Math.max(w, h));
+    var cv = document.createElement("canvas");
+    cv.width = Math.round(w * sc); cv.height = Math.round(h * sc);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(img.src);
+    S.customBg = cv.toDataURL("image/jpeg", 0.82);
+    save(); applyBg();
+  };
+  img.src = URL.createObjectURL(f);
+});
+
+/* ---------- PIN / trava de edição ---------- */
+var unlocked = false;
+var pinMode = "", pinCallback = null, pendingOldPin = "";
+function requireUnlock(cb) {
+  if (!S.pinHash) { openPin("create", cb); return; }
+  if (unlocked) { cb(); return; }
+  openPin("unlock", cb);
+}
+function openPin(mode, cb) {
+  pinMode = mode; pinCallback = cb || null;
+  $("pinPanel").classList.remove("hidden");
+  $("pinInput").value = ""; $("pinInput2").value = ""; $("pinMsg").textContent = "";
+  var create = (mode === "create" || mode === "change");
+  $("pinTitle").textContent = mode === "create" ? "Criar meu PIN" : (mode === "change" ? "Trocar PIN" : "Liberar edição");
+  $("pinLabel").textContent = mode === "change" ? "PIN atual" : (create ? "Crie um PIN (4 a 6 números)" : "Digite seu PIN");
+  $("pinLabel2").classList.toggle("hidden", !create);
+  $("pinInput2").classList.toggle("hidden", !create);
+  $("pinPanel").scrollIntoView({behavior: "smooth", block: "center"});
+  setTimeout(function () { $("pinInput").focus(); }, 250);
+}
+function closePin() { $("pinPanel").classList.add("hidden"); pinCallback = null; }
+$("pinCancel").addEventListener("click", closePin);
+$("pinOk").addEventListener("click", function () {
+  var v = $("pinInput").value.trim(), v2 = $("pinInput2").value.trim();
+  if (pinMode === "create" || pinMode === "change") {
+    if (pinMode === "change" && hashPin(v) !== S.pinHash) { $("pinMsg").textContent = "PIN atual errado."; return; }
+    var np = pinMode === "change" ? v2 : v;
+    if (pinMode === "change") {
+      if (!np) { $("pinMsg").textContent = "Digite o PIN novo no segundo campo."; return; }
+      S.pinHash = hashPin(np); unlocked = true; save();
+      var cb0 = pinCallback; closePin(); renderLock(); if (cb0) cb0(); return;
+    }
+    if (!/^\d{4,6}$/.test(v)) { $("pinMsg").textContent = "O PIN precisa ter de 4 a 6 números."; return; }
+    if (v !== v2) { $("pinMsg").textContent = "Os dois PINs não são iguais."; return; }
+    S.pinHash = hashPin(v); unlocked = true; save();
+    var cb1 = pinCallback; closePin(); renderLock(); if (cb1) cb1(); return;
+  }
+  if (hashPin(v) === S.pinHash) {
+    unlocked = true; var cb2 = pinCallback; closePin(); renderLock(); if (cb2) cb2();
+  } else { $("pinMsg").textContent = "PIN errado."; }
+});
+function renderLock() {
+  var b = $("lockBar");
+  if (!S.pinHash) {
+    b.innerHTML = '<button class="smallBtn" id="lkCreate">🔐 Sou eu — criar meu PIN</button>';
+    $("lkCreate").addEventListener("click", function () { openPin("create", null); });
+  } else if (!unlocked) {
+    b.innerHTML = '<button class="smallBtn" id="lkUnlock">🔓 Liberar edição</button>';
+    $("lkUnlock").addEventListener("click", function () { openPin("unlock", null); });
+  } else {
+    b.innerHTML = '<button class="smallBtn" id="lkChange">Trocar PIN</button><button class="smallBtn" id="lkLock">Bloquear edição</button>';
+    $("lkChange").addEventListener("click", function () { openPin("change", null); });
+    $("lkLock").addEventListener("click", function () { unlocked = false; openMenuTx = ""; confirmTx = ""; renderLock(); renderTxList(); });
+  }
+}
+
+/* ---------- nome do dono ---------- */
+function renderName() {
+  var a = $("nameArea");
+  if (S.ownerName) {
+    a.innerHTML = '<span class="ownerName">' + esc(S.ownerName) + '</span>' +
+      '<button class="dotsBtn" id="nameDots" aria-label="Editar nome">⋯</button>';
+    $("nameDots").addEventListener("click", openNameEditor);
+  } else {
+    a.innerHTML = '<button class="nomeBtn" id="nomeBtn">NOME</button>';
+    $("nomeBtn").addEventListener("click", openNameEditor);
+  }
+}
+function openNameEditor() {
+  requireUnlock(function () {
+    $("nameInput").value = S.ownerName || "";
+    $("namePanel").classList.remove("hidden");
+    $("namePanel").scrollIntoView({behavior: "smooth", block: "center"});
+  });
+}
+$("nameSave").addEventListener("click", function () {
+  S.ownerName = $("nameInput").value.trim().toUpperCase(); save();
+  $("namePanel").classList.add("hidden"); renderName(); renderSaldo();
+});
+$("nameClear").addEventListener("click", function () {
+  S.ownerName = ""; save();
+  $("namePanel").classList.add("hidden"); renderName(); renderSaldo();
+});
+$("nameCancel").addEventListener("click", function () { $("namePanel").classList.add("hidden"); });
+
+/* ---------- mês / totais ---------- */
+var nowD = new Date();
+var viewY = nowD.getFullYear(), viewM = nowD.getMonth();
+$("prevMonth").addEventListener("click", function () { viewM--; if (viewM < 0) { viewM = 11; viewY--; } renderMonth(); });
+$("nextMonth").addEventListener("click", function () { viewM++; if (viewM > 11) { viewM = 0; viewY++; } renderMonth(); });
+function monthTxs() {
+  return S.txs.filter(function (t) {
+    var p = String(t.date).split("-");
+    return Number(p[0]) === viewY && Number(p[1]) === viewM + 1;
+  });
+}
+function sumKind(list, kind) { return list.reduce(function (a, t) { return a + (t.kind === kind ? Number(t.amount) || 0 : 0); }, 0); }
+function catOf(kind, name) {
+  var l = S.cats[kind] || [];
+  for (var i = 0; i < l.length; i++) if (l[i].name === name) return l[i];
+  return { name: name, emoji: "📦", color: "#6b7280" };
+}
+function renderMonth() {
+  $("monthTitle").textContent = MONTHS[viewM] + " de " + viewY;
+  var list = monthTxs();
+  $("totGanho").textContent = fmt(sumKind(list, "ganho"));
+  $("totGasto").textContent = fmt(sumKind(list, "gasto"));
+  renderSaldo(list);
+  renderBreakdown(list, "gasto", "bdGasto");
+  renderBreakdown(list, "ganho", "bdGanho");
+  renderChart(list);
+  renderTxList(list);
+  $("txListTitle").textContent = "Lançamentos de " + MONTHS[viewM] + " de " + viewY;
+}
+function renderSaldo(list) {
+  list = list || monthTxs();
+  var saldo = sumKind(list, "ganho") - sumKind(list, "gasto");
+  var who = S.ownerName ? " de " + esc(S.ownerName) : "";
+  $("saldoLine").innerHTML = "💰 Saldo do mês" + who + ': <b class="' + (saldo >= 0 ? "pos" : "neg") + '">' +
+    (saldo >= 0 ? "+" : "−") + fmt(Math.abs(saldo)) + "</b>";
+}
+function totalsByCat(list, kind) {
+  var map = {}, order = [];
+  list.forEach(function (t) {
+    if (t.kind !== kind) return;
+    if (!(t.cat in map)) { map[t.cat] = 0; order.push(t.cat); }
+    map[t.cat] += Number(t.amount) || 0;
+  });
+  var catOrder = (S.cats[kind] || []).map(function (c) { return c.name; });
+  order.sort(function (a, b) { return catOrder.indexOf(a) - catOrder.indexOf(b); });
+  return order.map(function (n) { return { name: n, total: map[n], cat: catOf(kind, n) }; });
+}
+function renderBreakdown(list, kind, elId) {
+  var rows = totalsByCat(list, kind), el = $(elId);
+  if (!rows.length) { el.innerHTML = '<div class="empty">' + (kind === "gasto" ? "Nenhum gasto neste mês." : "Nenhum ganho neste mês.") + "</div>"; return; }
+  el.innerHTML = rows.map(function (r) {
+    return '<div class="bdRow"><span>' + esc(r.cat.emoji) + '</span><span class="dot" style="background:' + esc(r.cat.color) + '"></span>' +
+      '<span class="nm">' + esc(r.name) + '</span><span class="vl ' + kind + '">' + fmt(r.total) + "</span></div>";
+  }).join("");
+}
+function renderChart(list) {
+  var rows = totalsByCat(list, "gasto");
+  var total = rows.reduce(function (a, r) { return a + r.total; }, 0);
+  var box = $("pieBox"), leg = $("pieLegend");
+  if (!total) {
+    box.innerHTML = '<div class="empty">Sem gastos neste mês pra montar o gráfico.</div>';
+    leg.innerHTML = ""; return;
+  }
+  var cx = 90, cy = 90, r = 84, acc = 0, paths = "";
+  rows.forEach(function (row) {
+    var frac = row.total / total, a0 = acc * Math.PI * 2 - Math.PI / 2; acc += frac;
+    var a1 = acc * Math.PI * 2 - Math.PI / 2;
+    if (frac >= 0.9999) {
+      paths += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + esc(row.cat.color) + '"></circle>';
+    } else {
+      var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+      var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      var large = frac > 0.5 ? 1 : 0;
+      paths += '<path d="M' + cx + " " + cy + " L" + x0.toFixed(1) + " " + y0.toFixed(1) + " A" + r + " " + r + " 0 " + large + " 1 " + x1.toFixed(1) + " " + y1.toFixed(1) + ' Z" fill="' + esc(row.cat.color) + '"></path>';
+    }
+  });
+  box.innerHTML = '<svg width="180" height="180" viewBox="0 0 180 180">' + paths + "</svg>";
+  leg.innerHTML = rows.map(function (row) {
+    var pct = Math.round(row.total / total * 100);
+    return '<div class="bdRow"><span class="dot" style="background:' + esc(row.cat.color) + '"></span><span>' + esc(row.cat.emoji) +
+      '</span><span class="nm">' + esc(row.name) + '</span><span style="opacity:.8">' + pct + '%</span><span class="vl gasto">' + fmt(row.total) + "</span></div>";
+  }).join("") + '<div class="bdRow"><span class="nm">Total de gastos no mês:</span><span class="vl gasto">' + fmt(total) + "</span></div>";
+}
+
+/* ---------- lançamentos: lista ---------- */
+var openMenuTx = "", confirmTx = "";
+function renderTxList(list) {
+  list = list || monthTxs();
+  var el = $("txList");
+  var sorted = list.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)); });
+  if (!sorted.length) { el.innerHTML = '<div class="empty" style="padding:12px">Nenhum lançamento neste mês.</div>'; return; }
+  el.innerHTML = sorted.map(function (t) {
+    var c = catOf(t.kind, t.cat);
+    var sign = t.kind === "gasto" ? "− " : "+ ";
+    var html = '<div class="txRow" data-tx="' + t.id + '">' +
+      '<span class="cat">' + esc(c.emoji) + " " + esc(t.cat) + "</span>" +
+      '<span class="dt">' + ddmm(t.date) + "</span>" +
+      '<span class="vl ' + t.kind + '">' + sign + fmt(t.amount) + "</span>" +
+      '<button class="dots" data-dots="' + t.id + '" aria-label="Opções do lançamento">⋯</button>';
+    if (openMenuTx === t.id) {
+      if (confirmTx === t.id) {
+        html += '<span class="txMenu"><button class="dangerBtn" data-del="' + t.id + '">Apagar?</button>' +
+          '<button class="ghostBtn" data-nodel="' + t.id + '">Não</button></span>';
+      } else {
+        html += '<span class="txMenu"><button class="dangerBtn" data-askdel="' + t.id + '">Apagar</button></span>';
+      }
+    }
+    return html + "</div>";
+  }).join("");
+  Array.prototype.forEach.call(el.querySelectorAll("[data-dots]"), function (b) {
+    b.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var id = b.getAttribute("data-dots");
+      requireUnlock(function () {
+        if (openMenuTx === id) { openMenuTx = ""; confirmTx = ""; } else { openMenuTx = id; confirmTx = ""; }
+        renderTxList();
+      });
+    });
+  });
+  Array.prototype.forEach.call(el.querySelectorAll("[data-askdel]"), function (b) {
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); confirmTx = b.getAttribute("data-askdel"); renderTxList(); });
+  });
+  Array.prototype.forEach.call(el.querySelectorAll("[data-nodel]"), function (b) {
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); confirmTx = ""; openMenuTx = ""; renderTxList(); });
+  });
+  Array.prototype.forEach.call(el.querySelectorAll("[data-del]"), function (b) {
+    b.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var id = b.getAttribute("data-del");
+      S.txs = S.txs.filter(function (t) { return t.id !== id; });
+      openMenuTx = ""; confirmTx = ""; save(); renderMonth();
+    });
+  });
+  Array.prototype.forEach.call(el.querySelectorAll("[data-tx]"), function (row) {
+    row.addEventListener("click", function () { openTxForm(row.getAttribute("data-tx")); });
+  });
+}
+
+/* ---------- lançamentos: formulário ---------- */
+var formKind = "gasto", formCat = "", editingTxId = "", editingTxDate = "";
+function setKind(k) {
+  formKind = k;
+  $("kindGanho").className = k === "ganho" ? "selG" : "";
+  $("kindGasto").className = k === "gasto" ? "selR" : "";
+  var cats = S.cats[k];
+  if (!cats.some(function (c) { return c.name === formCat; })) formCat = cats.length ? cats[0].name : "";
+  renderChips();
+}
+function renderChips() {
+  var box = $("txChips");
+  box.innerHTML = S.cats[formKind].map(function (c) {
+    return '<button class="chip' + (c.name === formCat ? " sel" : "") + '" data-chip="' + esc(c.name) + '">' + esc(c.emoji) + " " + esc(c.name) + "</button>";
+  }).join("") + '<button class="chip add" id="chipAdd">+ Nova categoria</button>';
+  Array.prototype.forEach.call(box.querySelectorAll("[data-chip]"), function (b) {
+    b.addEventListener("click", function () { formCat = b.getAttribute("data-chip"); renderChips(); });
+  });
+  $("chipAdd").addEventListener("click", function () {
+    $("quickCatBox").classList.remove("hidden");
+    $("quickCatName").value = ""; $("quickCatEmoji").value = "";
+    $("quickCatName").focus();
+  });
+}
+$("quickCatCancel").addEventListener("click", function () { $("quickCatBox").classList.add("hidden"); });
+$("quickCatCreate").addEventListener("click", function () {
+  var nm = $("quickCatName").value.trim().toUpperCase();
+  if (!nm) { alert("Escreva o nome da categoria."); return; }
+  if (S.cats[formKind].some(function (c) { return c.name === nm; })) { formCat = nm; }
+  else {
+    S.cats[formKind].push({ name: nm, emoji: $("quickCatEmoji").value.trim() || "📦", color: "#0ea5e9" });
+    formCat = nm; save();
+  }
+  $("quickCatBox").classList.add("hidden");
+  renderChips(); renderCatManager();
+});
+$("kindGanho").addEventListener("click", function () { setKind("ganho"); });
+$("kindGasto").addEventListener("click", function () { setKind("gasto"); });
+function openTxForm(txId) {
+  requireUnlock(function () {
+    openMenuTx = ""; confirmTx = ""; renderTxList();
+    $("quickCatBox").classList.add("hidden");
+    if (txId) {
+      var t = null;
+      S.txs.forEach(function (x) { if (x.id === txId) t = x; });
+      if (!t) return;
+      editingTxId = t.id; editingTxDate = t.date;
+      $("txPanelTitle").textContent = "Editar lançamento";
+      $("txAmount").value = t.amount;
+      setKind(t.kind); formCat = t.cat; renderChips();
+    } else {
+      editingTxId = ""; editingTxDate = "";
+      $("txPanelTitle").textContent = formKind === "ganho" ? "💰 Novo ganho" : "💸 Novo gasto";
+      $("txAmount").value = "";
+      setKind(formKind);
+    }
+    $("txPanel").classList.remove("hidden");
+    $("txPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function () { $("txAmount").focus(); }, 250);
+  });
+}
+$("btnNewGanho").addEventListener("click", function () { formKind = "ganho"; openTxForm(""); });
+$("btnNewGasto").addEventListener("click", function () { formKind = "gasto"; openTxForm(""); });
+$("txCancel").addEventListener("click", function () { $("txPanel").classList.add("hidden"); });
+$("txSave").addEventListener("click", function () {
+  var v = parseFloat(String($("txAmount").value).replace(",", "."));
+  if (!v || v <= 0) { alert("Coloque um valor maior que zero."); return; }
+  if (!formCat) { alert("Escolha uma categoria."); return; }
+  if (editingTxId) {
+    S.txs.forEach(function (t) {
+      if (t.id === editingTxId) { t.kind = formKind; t.cat = formCat; t.amount = Math.round(v * 100) / 100; t.date = editingTxDate; }
+    });
+  } else {
+    S.txs.push({ id: uid(), kind: formKind, cat: formCat, amount: Math.round(v * 100) / 100, date: todayStr() });
+  }
+  save();
+  $("txPanel").classList.add("hidden");
+  renderMonth();
+});
+
+/* ---------- categorias: menu e gerente ---------- */
+var catFormKind = "gasto", catFormOld = "";
+$("catMenuToggle").addEventListener("click", function () {
+  var p = $("catPanel"), open = p.classList.toggle("hidden") === false;
+  $("catMenuArrow").textContent = open ? "▾ Fechar" : "▸ Abrir";
+  if (open) renderCatManager();
+});
+function renderCatManager() {
+  renderCatList("gasto", "catListGasto");
+  renderCatList("ganho", "catListGanho");
+}
+function renderCatList(kind, elId) {
+  var el = $(elId), list = S.cats[kind];
+  el.innerHTML = list.map(function (c, i) {
+    return '<div class="catRow"><span style="font-size:20px">' + esc(c.emoji) + '</span>' +
+      '<span class="dot" style="background:' + esc(c.color) + '"></span>' +
+      '<span class="nm">' + esc(c.name) + '</span><span class="sp">' +
+      '<button class="miniBtn" data-up="' + kind + ":" + i + '">↑</button>' +
+      '<button class="miniBtn" data-down="' + kind + ":" + i + '">↓</button>' +
+      '<button class="miniBtn" data-edit="' + kind + ":" + i + '">Editar</button>' +
+      '<button class="miniBtn red" data-delcat="' + kind + ":" + i + '">Apagar</button></span></div>';
+  }).join("");
+  function bind(attr, fn) {
+    Array.prototype.forEach.call(el.querySelectorAll("[" + attr + "]"), function (b) {
+      b.addEventListener("click", function () {
+        var parts = b.getAttribute(attr).split(":"); fn(parts[0], Number(parts[1]));
+      });
+    });
+  }
+  bind("data-up", function (k, i) { requireUnlock(function () { if (i > 0) { var t = S.cats[k][i - 1]; S.cats[k][i - 1] = S.cats[k][i]; S.cats[k][i] = t; save(); renderCatManager(); renderMonth(); } }); });
+  bind("data-down", function (k, i) { requireUnlock(function () { if (i < S.cats[k].length - 1) { var t = S.cats[k][i + 1]; S.cats[k][i + 1] = S.cats[k][i]; S.cats[k][i] = t; save(); renderCatManager(); renderMonth(); } }); });
+  bind("data-edit", function (k, i) { requireUnlock(function () { openCatForm(k, S.cats[k][i]); }); });
+  bind("data-delcat", function (k, i) {
+    requireUnlock(function () {
+      var removed = S.cats[k][i].name;
+      if (removed === "OUTROS") { alert("A categoria OUTROS não pode ser apagada."); return; }
+      S.cats[k].splice(i, 1);
+      S.txs.forEach(function (t) { if (t.kind === k && t.cat === removed) t.cat = "OUTROS"; });
+      save(); renderCatManager(); renderMonth();
+    });
+  });
+}
+function openCatForm(kind, cat) {
+  catFormKind = kind; catFormOld = cat ? cat.name : "";
+  $("catFormTitle").textContent = cat ? "Editar categoria" : "Nova categoria";
+  $("catFormName").value = cat ? cat.name : "";
+  $("catFormEmoji").value = cat ? cat.emoji : "";
+  $("catFormColor").value = cat ? cat.color : "#3b82f6";
+  $("catFormBox").classList.remove("hidden");
+  $("catFormBox").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-addcat]"), function (b) {
+  b.addEventListener("click", function () {
+    var k = b.getAttribute("data-addcat");
+    requireUnlock(function () { openCatForm(k, null); });
+  });
+});
+$("catFormCancel").addEventListener("click", function () { $("catFormBox").classList.add("hidden"); });
+$("catFormSave").addEventListener("click", function () {
+  var nm = $("catFormName").value.trim().toUpperCase();
+  if (!nm) { alert("Escreva o nome da categoria."); return; }
+  var em = $("catFormEmoji").value.trim() || "📦", col = $("catFormColor").value || "#3b82f6";
+  var list = S.cats[catFormKind];
+  var dup = list.some(function (c) { return c.name === nm && c.name !== catFormOld; });
+  if (dup) { alert("Já existe uma categoria com esse nome."); return; }
+  if (catFormOld) {
+    list.forEach(function (c) { if (c.name === catFormOld) { c.name = nm; c.emoji = em; c.color = col; } });
+    S.txs.forEach(function (t) { if (t.kind === catFormKind && t.cat === catFormOld) t.cat = nm; });
+    if (formKind === catFormKind && formCat === catFormOld) formCat = nm;
+  } else {
+    list.push({ name: nm, emoji: em, color: col });
+  }
+  save();
+  $("catFormBox").classList.add("hidden");
+  renderCatManager(); renderMonth(); renderChips();
+});
+
+/* ---------- início ---------- */
+applyBg();
+renderName();
+renderLock();
+renderMonth();
+</script>
+</body>
+</html>
