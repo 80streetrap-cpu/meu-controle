@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MEU CONTROLE 💰</title>
-<meta name="theme-color" content="#101018">
+<meta name="theme-color" content="#20083a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MEU CONTROLE">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -689,6 +695,16 @@ applyBg();
 renderName();
 renderLock();
 renderMonth();
+</script>
+<script>
+/* Registro do service worker (PWA) — se falhar, o app funciona igual. */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    try {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    } catch (e) { /* navegador sem suporte: segue sem service worker */ }
+  });
+}
 </script>
 </body>
 </html>
