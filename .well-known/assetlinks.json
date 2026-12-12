@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.app_80streetrap_cpu.twa",
+        "sha256_cert_fingerprints": ["C3:A9:3E:D6:12:78:F4:FC:D9:A3:43:19:A4:02:1E:69:0A:68:AB:39:C7:79:19:10:4E:41:5A:D6:6B:F7:FB:18"]
+      }
+    }]
