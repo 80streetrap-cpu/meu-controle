@@ -35,7 +35,6 @@
     border-radius: 999px; width: 30px; height: 30px; font-size: 15px; cursor: pointer; vertical-align: middle; margin-left: 6px; }
   .nomeBtn { background: rgba(255,255,255,.92); color: #111; border: none; border-radius: 999px;
     padding: 8px 26px; font-size: 15px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
-  .lockBar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0 4px; }
   .smallBtn { background: rgba(20,20,28,.82); color: #fff; border: 1px solid rgba(255,255,255,.28);
     border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
   .monthNav { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 12px; }
@@ -119,7 +118,6 @@
 <div class="wrap">
   <h1>MEU CONTROLE 💰</h1>
   <div class="nameArea" id="nameArea"></div>
-  <div class="lockBar" id="lockBar"></div>
 
   <!-- Painel: nome -->
   <div class="panel hidden" id="namePanel">
@@ -131,20 +129,6 @@
       <button class="cancelBtn" id="nameClear">Apagar nome</button>
       <button class="cancelBtn" id="nameCancel">Cancelar</button>
     </div>
-  </div>
-
-  <!-- Painel: PIN -->
-  <div class="panel hidden" id="pinPanel">
-    <h3 id="pinTitle">PIN</h3>
-    <label class="f" id="pinLabel">Digite o PIN</label>
-    <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="4 a 6 números">
-    <label class="f hidden" id="pinLabel2">Repita o PIN</label>
-    <input type="password" id="pinInput2" inputmode="numeric" maxlength="6" class="hidden" placeholder="Repita o PIN">
-    <div class="formBtns">
-      <button class="saveBtn" id="pinOk">Confirmar</button>
-      <button class="cancelBtn" id="pinCancel">Cancelar</button>
-    </div>
-    <p class="hint" id="pinMsg"></p>
   </div>
 
   <div class="monthNav">
@@ -280,7 +264,6 @@ function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function fmt(n) { return "US$ " + Number(n || 0).toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
-function hashPin(p) { var h = 5381; for (var i = 0; i < p.length; i++) { h = ((h << 5) + h + p.charCodeAt(i)) >>> 0; } return "h" + h; }
 function todayStr() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 function ddmm(iso) { var p = String(iso).split("-"); return p.length === 3 ? p[2] + "/" + p[1] : ""; }
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -310,61 +293,8 @@ $("photoInput").addEventListener("change", function () {
   img.src = URL.createObjectURL(f);
 });
 
-/* ---------- PIN / trava de edição ---------- */
-var unlocked = false;
-var pinMode = "", pinCallback = null, pendingOldPin = "";
-function requireUnlock(cb) {
-  if (!S.pinHash) { openPin("create", cb); return; }
-  if (unlocked) { cb(); return; }
-  openPin("unlock", cb);
-}
-function openPin(mode, cb) {
-  pinMode = mode; pinCallback = cb || null;
-  $("pinPanel").classList.remove("hidden");
-  $("pinInput").value = ""; $("pinInput2").value = ""; $("pinMsg").textContent = "";
-  var create = (mode === "create" || mode === "change");
-  $("pinTitle").textContent = mode === "create" ? "Criar meu PIN" : (mode === "change" ? "Trocar PIN" : "Liberar edição");
-  $("pinLabel").textContent = mode === "change" ? "PIN atual" : (create ? "Crie um PIN (4 a 6 números)" : "Digite seu PIN");
-  $("pinLabel2").classList.toggle("hidden", !create);
-  $("pinInput2").classList.toggle("hidden", !create);
-  $("pinPanel").scrollIntoView({behavior: "smooth", block: "center"});
-  setTimeout(function () { $("pinInput").focus(); }, 250);
-}
-function closePin() { $("pinPanel").classList.add("hidden"); pinCallback = null; }
-$("pinCancel").addEventListener("click", closePin);
-$("pinOk").addEventListener("click", function () {
-  var v = $("pinInput").value.trim(), v2 = $("pinInput2").value.trim();
-  if (pinMode === "create" || pinMode === "change") {
-    if (pinMode === "change" && hashPin(v) !== S.pinHash) { $("pinMsg").textContent = "PIN atual errado."; return; }
-    var np = pinMode === "change" ? v2 : v;
-    if (pinMode === "change") {
-      if (!np) { $("pinMsg").textContent = "Digite o PIN novo no segundo campo."; return; }
-      S.pinHash = hashPin(np); unlocked = true; save();
-      var cb0 = pinCallback; closePin(); renderLock(); if (cb0) cb0(); return;
-    }
-    if (!/^\d{4,6}$/.test(v)) { $("pinMsg").textContent = "O PIN precisa ter de 4 a 6 números."; return; }
-    if (v !== v2) { $("pinMsg").textContent = "Os dois PINs não são iguais."; return; }
-    S.pinHash = hashPin(v); unlocked = true; save();
-    var cb1 = pinCallback; closePin(); renderLock(); if (cb1) cb1(); return;
-  }
-  if (hashPin(v) === S.pinHash) {
-    unlocked = true; var cb2 = pinCallback; closePin(); renderLock(); if (cb2) cb2();
-  } else { $("pinMsg").textContent = "PIN errado."; }
-});
-function renderLock() {
-  var b = $("lockBar");
-  if (!S.pinHash) {
-    b.innerHTML = '<button class="smallBtn" id="lkCreate">🔐 Sou eu — criar meu PIN</button>';
-    $("lkCreate").addEventListener("click", function () { openPin("create", null); });
-  } else if (!unlocked) {
-    b.innerHTML = '<button class="smallBtn" id="lkUnlock">🔓 Liberar edição</button>';
-    $("lkUnlock").addEventListener("click", function () { openPin("unlock", null); });
-  } else {
-    b.innerHTML = '<button class="smallBtn" id="lkChange">Trocar PIN</button><button class="smallBtn" id="lkLock">Bloquear edição</button>';
-    $("lkChange").addEventListener("click", function () { openPin("change", null); });
-    $("lkLock").addEventListener("click", function () { unlocked = false; openMenuTx = ""; confirmTx = ""; renderLock(); renderTxList(); });
-  }
-}
+/* ---------- edição liberada (sem PIN) ---------- */
+function requireUnlock(cb) { cb(); }
 
 /* ---------- nome do dono ---------- */
 function renderName() {
@@ -693,7 +623,6 @@ $("catFormSave").addEventListener("click", function () {
 /* ---------- início ---------- */
 applyBg();
 renderName();
-renderLock();
 renderMonth();
 </script>
 <script>
