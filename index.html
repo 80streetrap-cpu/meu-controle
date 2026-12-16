@@ -171,7 +171,7 @@
   .panel h3 { margin: 0 0 12px; font-size: 17px; color: #f6c945; }
   .hidden { display: none !important; }
   label.f { display: block; font-size: 14px; opacity: .85; margin: 10px 0 5px; }
-  input[type=text], input[type=number], input[type=password], input[type=color] {
+  input[type=text], input[type=number], input[type=password], input[type=email], input[type=color] {
     width: 100%; background: #0c0c0c; border: 1px solid rgba(246,201,69,.4); color: #fff;
     border-radius: 10px; padding: 12px; font-size: 17px; }
   input[type=color] { height: 48px; padding: 4px; }
@@ -235,6 +235,33 @@
   .repV .g { color: #2bff7e; font-weight: 700; } .repV .r { color: #ff5347; font-weight: 700; }
   .repV .s { margin-left: auto; font-weight: 800; }
   .repV .s.pos { color: #2bff7e; } .repV .s.neg { color: #ff5347; }
+
+  /* ---------- conta / login (v4) ---------- */
+  .contaEmail { font-size: 16px; font-weight: 700; word-break: break-all; margin-bottom: 4px; }
+  .contaStatus { font-size: 13.5px; opacity: .85; margin-bottom: 12px; }
+  .loginOverlay { position: fixed; inset: 0; z-index: 200; overflow-y: auto;
+    background-color: #060505;
+    background-image:
+      radial-gradient(640px 300px at 0% -40px, rgba(255,180,0,.20), rgba(255,180,0,0) 60%),
+      radial-gradient(640px 300px at 100% -40px, rgba(255,180,0,.20), rgba(255,180,0,0) 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.016) 0 2px, rgba(0,0,0,0) 2px 4px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.016) 0 2px, rgba(0,0,0,0) 2px 4px); }
+  .loginCard { max-width: 560px; margin: 0 auto; padding: 10px 14px 40px; }
+  .loginPanel { background: linear-gradient(180deg, rgba(24,24,24,.97), rgba(8,8,8,.98));
+    border: 1.5px solid rgba(246,201,69,.55); border-radius: 16px; padding: 16px;
+    box-shadow: 0 0 16px rgba(246,201,69,.10), inset 0 0 26px rgba(0,0,0,.5); }
+  .loginPanel h3 { margin: 0 0 6px; font-size: 17px; color: #f6c945; }
+  .loginSub { font-size: 14px; opacity: .85; margin: 0 0 6px; }
+  .loginErr { background: rgba(220,38,38,.16); border: 1px solid rgba(255,90,80,.65); color: #ffb4ab;
+    border-radius: 10px; padding: 10px 12px; font-size: 14.5px; margin: 12px 0 0; }
+  .loginOk { background: rgba(20,160,80,.16); border: 1px solid rgba(60,220,130,.55); color: #9df0bd;
+    border-radius: 10px; padding: 10px 12px; font-size: 14.5px; margin: 12px 0 0; }
+  .linkBtn { display: block; margin: 12px auto 0; background: none; border: none; color: #f6c945;
+    font-size: 15px; font-weight: 600; cursor: pointer; padding: 6px 10px; text-decoration: underline; }
+  .loginDiv { display: flex; align-items: center; gap: 10px; margin: 18px 0 12px; opacity: .75; font-size: 13px; }
+  .loginDiv::before, .loginDiv::after { content: ""; flex: 1; height: 1px; background: rgba(246,201,69,.4); }
+  .guestBtn { width: 100%; background: rgba(20,20,20,.9); color: #fff; border: 1.5px solid rgba(246,201,69,.6);
+    border-radius: 999px; padding: 13px; font-size: 16px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -257,6 +284,25 @@
         <button class="cancelBtn" id="nameClear">Apagar nome</button>
         <button class="cancelBtn" id="nameCancel">Cancelar</button>
       </div>
+    </div>
+
+    <h3>👤 Conta</h3>
+    <div id="contaGuest">
+      <p class="hint" style="text-align:left;margin:0 0 10px">Entre com e-mail e senha pra guardar seus dados na nuvem e recuperar tudo se trocar de celular. Sem conta, o app funciona igual, mas os dados ficam só neste aparelho.</p>
+      <div class="formBtns" style="margin-top:0">
+        <button class="saveBtn" id="btnOpenLogin">Entrar / Criar conta</button>
+      </div>
+    </div>
+    <div id="contaUser" class="hidden">
+      <div class="contaEmail" id="contaEmail"></div>
+      <div class="contaStatus" id="contaStatus"></div>
+      <div class="formBtns" style="margin-top:0">
+        <button class="cancelBtn" id="btnSignOut" style="flex:1">Sair da conta</button>
+      </div>
+      <p class="hint" style="text-align:left">Ao sair, seus dados continuam neste aparelho.</p>
+    </div>
+    <div id="contaOff" class="hidden">
+      <p class="hint" style="text-align:left;margin:0 0 14px">A conta não está disponível neste momento (sem conexão ou falha ao carregar). Seus dados seguem salvos neste aparelho.</p>
     </div>
 
     <button class="menuToggle" id="catMenuToggle"><span>🗂️ CATEGORIAS</span><span id="catMenuArrow">▸ Abrir</span></button>
@@ -289,7 +335,7 @@
     </div>
     <input type="file" id="photoInput" accept="image/*" class="hidden">
     <p class="hint">Seus dados ficam salvos neste aparelho (navegador).</p>
-    <div class="verMark">MEU CONTROLE • v3</div>
+    <div class="verMark">MEU CONTROLE • v4</div>
   </div>
 
   <!-- ============ INÍCIO ============ -->
@@ -422,6 +468,35 @@
   </section>
 </div>
 
+<!-- ============ LOGIN / CONTA (v4) ============ -->
+<div class="loginOverlay hidden" id="loginOverlay">
+  <div class="loginCard">
+    <div class="brandBox">
+      <img class="brandImg" src="header-marca.jpg" alt="MEU CONTROLE">
+    </div>
+    <div class="loginPanel">
+      <h3>👤 Sua conta</h3>
+      <p class="loginSub">Com a conta, seus dados ficam guardados na nuvem: se trocar de celular, é só entrar com o mesmo e-mail e senha que tudo volta.</p>
+      <label class="f">E-mail</label>
+      <input type="email" id="loginEmail" autocomplete="email" placeholder="voce@exemplo.com">
+      <label class="f">Senha</label>
+      <input type="password" id="loginPass" autocomplete="current-password" placeholder="Sua senha">
+      <p class="loginErr hidden" id="loginErr"></p>
+      <p class="loginOk hidden" id="loginOk"></p>
+      <div class="formBtns">
+        <button class="saveBtn" id="btnLogin">Entrar</button>
+      </div>
+      <div class="formBtns">
+        <button class="cancelBtn" id="btnSignup" style="flex:1">Criar conta</button>
+      </div>
+      <button class="linkBtn" id="btnForgot">Esqueci a senha</button>
+      <div class="loginDiv"><span>ou</span></div>
+      <button class="guestBtn" id="btnGuest">Usar sem cadastro</button>
+      <p class="hint">Sem cadastro, seus dados ficam salvos só neste aparelho.</p>
+    </div>
+  </div>
+</div>
+
 <nav class="tabBar"><div class="tabBarIn">
   <button class="tabBtn on" data-view="inicio">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.8V20h11.6V9.8"/><path d="M10 20v-5h4v5"/></svg>
@@ -477,7 +552,12 @@ try { S = JSON.parse(localStorage.getItem(LS_KEY)) || defaultState(); }
 catch (e) { S = defaultState(); }
 if (!S.cats || !S.cats.gasto || !S.cats.ganho) S.cats = defaultCats();
 if (!Array.isArray(S.txs)) S.txs = [];
-function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { alert("Não coube no armazenamento do aparelho. Tente uma foto menor."); } }
+function save() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); }
+  catch (e) { alert("Não coube no armazenamento do aparelho. Tente uma foto menor."); return; }
+  /* v4: avisa a camada de conta/sync que houve uma mutação local. */
+  if (window.__mcAfterSave) { try { window.__mcAfterSave(); } catch (e) { /* sync nunca quebra o app */ } }
+}
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function fmt(n) { return "US$ " + Number(n || 0).toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
@@ -956,6 +1036,275 @@ if ('serviceWorker' in navigator) {
     } catch (e) { /* navegador sem suporte: segue sem service worker */ }
   });
 }
+</script>
+<!-- Firebase (compat) — usado SÓ pela conta/sync da v4. Se não carregar, o app segue 100% local. -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ============ CONTA E SINCRONIZAÇÃO (v4) ============
+   Camada opcional e totalmente protegida: qualquer falha aqui (SDK que
+   não carregou, sem rede, Firebase fora do ar) deixa o app funcionando
+   100% no modo local, exatamente como nas versões anteriores. */
+(function () {
+  "use strict";
+  var META_KEY = "meuControlePublicoMetaV1";
+  var BACKUP_KEY = "meuControlePublicoBackupV1";
+  var CONTA_KEY = "meuControlePublicoContaV1";
+
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sem espaço: segue */ } }
+
+  function readMeta() {
+    try { var m = JSON.parse(lsGet(META_KEY)); if (m && typeof m.atualizadoEm === "number") return m; } catch (e) {}
+    return { atualizadoEm: 0 };
+  }
+  function writeMeta(ts) { lsSet(META_KEY, JSON.stringify({ atualizadoEm: ts })); }
+  function readConta() {
+    try { var c = JSON.parse(lsGet(CONTA_KEY)); if (c && typeof c === "object") return c; } catch (e) {}
+    return { escolheuConvidado: false, jaLogou: false };
+  }
+  function writeConta(patch) {
+    var c = readConta();
+    for (var k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) c[k] = patch[k]; }
+    lsSet(CONTA_KEY, JSON.stringify(c));
+  }
+
+  var auth = null, db = null, user = null, sdkOk = false;
+  var syncStatus = "", pushTimer = null, reconciling = false, reconciledUid = null;
+
+  function setStatus(txt) {
+    syncStatus = txt;
+    var el = $("contaStatus");
+    if (el) el.textContent = txt;
+  }
+
+  /* ---------- seção Conta (Ajustes) ---------- */
+  function renderConta() {
+    var g = $("contaGuest"), u = $("contaUser"), o = $("contaOff");
+    if (!g || !u || !o) return;
+    if (!sdkOk) {
+      g.classList.add("hidden"); u.classList.add("hidden"); o.classList.remove("hidden");
+      return;
+    }
+    o.classList.add("hidden");
+    if (user) {
+      g.classList.add("hidden"); u.classList.remove("hidden");
+      $("contaEmail").textContent = user.email || "";
+      $("contaStatus").textContent = syncStatus || "Sincronizado";
+    } else {
+      u.classList.add("hidden"); g.classList.remove("hidden");
+    }
+  }
+
+  /* ---------- tela de login ---------- */
+  function showLogin() {
+    $("loginErr").classList.add("hidden");
+    $("loginOk").classList.add("hidden");
+    var ov = $("loginOverlay");
+    ov.classList.remove("hidden");
+    ov.scrollTop = 0;
+  }
+  function hideLogin() { $("loginOverlay").classList.add("hidden"); }
+  function loginMsg(elId, txt) {
+    $("loginErr").classList.add("hidden");
+    $("loginOk").classList.add("hidden");
+    if (elId && txt) { var el = $(elId); el.textContent = txt; el.classList.remove("hidden"); }
+  }
+  function errText(code) {
+    switch (code) {
+      case "auth/invalid-email": return "E-mail inválido. Confira e tente de novo.";
+      case "auth/user-not-found":
+      case "auth/wrong-password":
+      case "auth/invalid-credential":
+      case "auth/invalid-login-credentials": return "E-mail ou senha incorretos.";
+      case "auth/email-already-in-use": return "Este e-mail já tem conta. Toque em Entrar.";
+      case "auth/weak-password": return "Senha fraca: use pelo menos 6 caracteres.";
+      case "auth/network-request-failed": return "Sem conexão. Confira a internet e tente de novo.";
+      case "auth/too-many-requests": return "Muitas tentativas seguidas. Espere um pouco e tente de novo.";
+      case "auth/user-disabled": return "Esta conta foi desativada.";
+      case "auth/operation-not-allowed": return "O login por e-mail ainda não foi liberado. Avise o suporte.";
+      default: return "Algo deu errado. Tente de novo.";
+    }
+  }
+  function setBusy(b) {
+    ["btnLogin", "btnSignup", "btnForgot", "btnGuest"].forEach(function (id) { $(id).disabled = b; });
+  }
+  function doLogin() {
+    if (!sdkOk || !auth) return;
+    var email = $("loginEmail").value.trim(), pass = $("loginPass").value;
+    if (!email || !pass) { loginMsg("loginErr", "Preencha o e-mail e a senha."); return; }
+    setBusy(true); loginMsg(null);
+    auth.signInWithEmailAndPassword(email, pass).then(function () {
+      setBusy(false); hideLogin();
+    }).catch(function (err) {
+      setBusy(false); loginMsg("loginErr", errText(err && err.code));
+    });
+  }
+  function doSignup() {
+    if (!sdkOk || !auth) return;
+    var email = $("loginEmail").value.trim(), pass = $("loginPass").value;
+    if (!email || !pass) { loginMsg("loginErr", "Preencha o e-mail e a senha pra criar a conta."); return; }
+    setBusy(true); loginMsg(null);
+    auth.createUserWithEmailAndPassword(email, pass).then(function () {
+      setBusy(false); hideLogin();
+    }).catch(function (err) {
+      setBusy(false); loginMsg("loginErr", errText(err && err.code));
+    });
+  }
+  function doForgot() {
+    if (!sdkOk || !auth) return;
+    var email = $("loginEmail").value.trim();
+    if (!email) { loginMsg("loginErr", "Escreva seu e-mail aqui em cima pra receber o link de troca de senha."); return; }
+    setBusy(true); loginMsg(null);
+    auth.sendPasswordResetEmail(email).then(function () {
+      setBusy(false);
+      loginMsg("loginOk", "Pronto! Enviamos um link pro seu e-mail pra você criar uma senha nova.");
+    }).catch(function (err) {
+      setBusy(false); loginMsg("loginErr", errText(err && err.code));
+    });
+  }
+  $("btnLogin").addEventListener("click", doLogin);
+  $("btnSignup").addEventListener("click", doSignup);
+  $("btnForgot").addEventListener("click", doForgot);
+  $("loginPass").addEventListener("keydown", function (ev) { if (ev.key === "Enter") doLogin(); });
+  $("btnGuest").addEventListener("click", function () {
+    writeConta({ escolheuConvidado: true });
+    hideLogin();
+  });
+  $("btnOpenLogin").addEventListener("click", function () { if (sdkOk) showLogin(); });
+  $("btnSignOut").addEventListener("click", function () {
+    if (auth) auth.signOut().catch(function () { /* sair nunca trava o app */ });
+  });
+
+  /* ---------- dados vindos da nuvem ---------- */
+  function asArray(x) {
+    if (Array.isArray(x)) return x;
+    if (x && typeof x === "object") {
+      return Object.keys(x).sort(function (a, b) { return Number(a) - Number(b); }).map(function (k) { return x[k]; });
+    }
+    return [];
+  }
+  function normalizeDados(d) {
+    if (!d || typeof d !== "object") return defaultState();
+    var out = {
+      ownerName: typeof d.ownerName === "string" ? d.ownerName : "",
+      pinHash: typeof d.pinHash === "string" ? d.pinHash : "",
+      cats: (d.cats && typeof d.cats === "object") ? d.cats : defaultCats(),
+      txs: asArray(d.txs),
+      customBg: typeof d.customBg === "string" ? d.customBg : ""
+    };
+    out.cats.gasto = asArray(out.cats.gasto);
+    out.cats.ganho = asArray(out.cats.ganho);
+    if (!out.cats.gasto.length && !out.cats.ganho.length) out.cats = defaultCats();
+    return out;
+  }
+  /* Aplica os dados vencedores no aparelho SEM disparar o hook de mutação. */
+  function applyLocally(dados, ts) {
+    S = normalizeDados(dados);
+    try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { /* segue com S em memória */ }
+    writeMeta(ts);
+    applyBg(); renderName(); renderMonth();
+    if (!$("catPanel").classList.contains("hidden")) renderCatManager();
+  }
+
+  /* ---------- sincronização ---------- */
+  function cloudRef() { return db.ref("usuarios/" + user.uid + "/dados"); }
+  function pushNow() {
+    if (!sdkOk || !user || !db) return;
+    var ts = readMeta().atualizadoEm || Date.now();
+    setStatus("Salvando…");
+    cloudRef().set({ dados: S, atualizadoEm: ts }).then(function () {
+      setStatus("Sincronizado");
+    }).catch(function () {
+      setStatus("Sem conexão — salvo no aparelho");
+    });
+  }
+  function schedulePush() {
+    if (!sdkOk || !user) return;
+    setStatus("Salvando…");
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushNow, 800);
+  }
+  /* Chamado pelo save() a cada mutação local: carimba o meta e, se logado, agenda o envio. */
+  window.__mcAfterSave = function () {
+    writeMeta(Date.now());
+    schedulePush();
+  };
+
+  function reconcile() {
+    if (!user || !db || reconciling || reconciledUid === user.uid) return;
+    reconciling = true;
+    setStatus("Sincronizando…");
+    cloudRef().once("value").then(function (snap) {
+      var cloud = snap && snap.val ? snap.val() : null;
+      var localTs = readMeta().atualizadoEm || 0;
+      if (!cloud || !cloud.dados) {
+        /* Nuvem vazia: sobe o que está neste aparelho. */
+        var ts = localTs > 0 ? localTs : Date.now();
+        if (localTs === 0) writeMeta(ts);
+        return cloudRef().set({ dados: S, atualizadoEm: ts }).then(function () { setStatus("Sincronizado"); });
+      }
+      var cloudTs = typeof cloud.atualizadoEm === "number" ? cloud.atualizadoEm : 0;
+      if (cloudTs > localTs) {
+        /* Nuvem mais nova vence — mas o local perdedor fica guardado no backup. */
+        lsSet(BACKUP_KEY, JSON.stringify(S));
+        applyLocally(cloud.dados, cloudTs);
+        setStatus("Sincronizado");
+      } else if (localTs > cloudTs) {
+        return cloudRef().set({ dados: S, atualizadoEm: localTs }).then(function () { setStatus("Sincronizado"); });
+      } else {
+        setStatus("Sincronizado");
+      }
+    }).catch(function () {
+      setStatus("Sem conexão — salvo no aparelho");
+    }).then(function () {
+      reconciling = false;
+      reconciledUid = user ? user.uid : null;
+    });
+  }
+
+  /* ---------- inicialização (protegida) ---------- */
+  try {
+    if (window.firebase && firebase.initializeApp && firebase.auth && firebase.database) {
+      firebase.initializeApp({
+        apiKey: "AIzaSyDsMUKD0YbuBquwKDcLwO-ezDdsbsxHkVM",
+        authDomain: "meu-controle-loy.firebaseapp.com",
+        databaseURL: "https://meu-controle-loy-default-rtdb.firebaseio.com",
+        projectId: "meu-controle-loy",
+        storageBucket: "meu-controle-loy.firebasestorage.app",
+        messagingSenderId: "301028330047",
+        appId: "1:301028330047:web:ec0a2f4fa76419a540c68a"
+      });
+      auth = firebase.auth();
+      db = firebase.database();
+      sdkOk = true;
+      try {
+        var p = auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+        if (p && p.catch) p.catch(function () { /* persistência é best-effort */ });
+      } catch (e) { /* segue com o padrão do SDK */ }
+      auth.onAuthStateChanged(function (u) {
+        user = u || null;
+        if (user) {
+          writeConta({ jaLogou: true });
+          hideLogin();
+          reconcile();
+        } else {
+          reconciledUid = null;
+          if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+          setStatus("");
+          var c = readConta();
+          if (!c.jaLogou && !c.escolheuConvidado) showLogin();
+        }
+        renderConta();
+      });
+    }
+  } catch (e) {
+    sdkOk = false; auth = null; db = null; user = null;
+  }
+  renderConta();
+})();
 </script>
 </body>
 </html>
