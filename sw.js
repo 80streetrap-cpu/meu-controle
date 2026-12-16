@@ -4,10 +4,13 @@
    o cache só entra offline. Os dados do usuário ficam em localStorage e
    NÃO passam por aqui — o service worker não lê nem altera nenhum
    lançamento. */
-var CACHE_NAME = 'meu-controle-v2';
+var CACHE_NAME = 'meu-controle-v3';
 var CORE_ASSETS = [
   './',
   './index.html',
+  './header-marca.jpg',
+  './icon-bag.png',
+  './icon-coins.png',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

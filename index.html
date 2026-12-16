@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MEU CONTROLE 💰</title>
-<meta name="theme-color" content="#20083a">
+<meta name="theme-color" content="#060505">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,183 +17,250 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     color: #fff; min-height: 100vh; position: relative;
+    background-color: #060505;
+    background-image:
+      radial-gradient(640px 300px at 0% -40px, rgba(255,180,0,.20), rgba(255,180,0,0) 60%),
+      radial-gradient(640px 300px at 100% -40px, rgba(255,180,0,.20), rgba(255,180,0,0) 60%),
+      radial-gradient(820px 300px at 50% 108%, rgba(255,170,0,.17), rgba(255,170,0,0) 62%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.016) 0 2px, rgba(0,0,0,0) 2px 4px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.016) 0 2px, rgba(0,0,0,0) 2px 4px);
+    background-attachment: fixed;
   }
-  body::before {
+  body.hasPhoto::before {
     content: ""; position: fixed; inset: 0; z-index: -2;
     background-image: var(--bgimg, none); background-size: cover; background-position: center;
-    background-color: #14141d;
   }
-  body::after {
+  body.hasPhoto::after {
     content: ""; position: fixed; inset: 0; z-index: -1;
     background: linear-gradient(180deg, rgba(8,8,14,.52), rgba(8,8,14,.68));
   }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 40px; }
-  h1 { text-align: center; font-size: 30px; margin: 6px 0 2px; letter-spacing: 1px; text-transform: uppercase; }
-  .nameArea { text-align: center; margin: 4px 0 10px; min-height: 34px; }
-  .ownerName { font-size: 19px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; vertical-align: middle; }
-  .dotsBtn { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); color: #fff;
-    border-radius: 999px; width: 30px; height: 30px; font-size: 15px; cursor: pointer; vertical-align: middle; margin-left: 6px; }
-  .nomeBtn { background: rgba(255,255,255,.92); color: #111; border: none; border-radius: 999px;
-    padding: 8px 26px; font-size: 15px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
-  .smallBtn { background: rgba(20,20,28,.82); color: #fff; border: 1px solid rgba(255,255,255,.28);
-    border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
-  .monthNav { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 12px; }
-  .monthNav .mTitle { font-size: 21px; font-weight: 700; text-transform: capitalize; }
-  .navBtn { background: rgba(20,20,28,.85); border: 1px solid rgba(255,255,255,.25); color: #fff;
-    width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 10px 14px 112px; }
+
+  /* ---------- marca (imagem recortada da referência) ---------- */
+  .brandBox { position: relative; margin: 0 -2px; }
+  .brandImg { width: 100%; display: block;
+    -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 90%, transparent 100%); }
+  .gearHot { position: absolute; left: 89.7%; top: 33.9%; width: 15%; aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%); border-radius: 50%; background: transparent;
+    border: none; cursor: pointer; padding: 0; }
+  .gearHot:active { background: radial-gradient(circle, rgba(255,205,70,.45) 0 52%, rgba(255,205,70,0) 72%); }
+
+  /* ---------- nome do dono ---------- */
+  .nameArea { display: flex; align-items: center; gap: 10px; margin: 0 4px 2px; min-height: 36px; }
+  .nameArea::before, .nameArea::after { content: ""; flex: 1; height: 2px; border-radius: 2px; }
+  .nameArea::before { background: linear-gradient(90deg, rgba(217,165,33,0), #d9a521); }
+  .nameArea::after { background: linear-gradient(90deg, #d9a521, rgba(217,165,33,0)); }
+  .ownerName { font-size: 21px; font-weight: 800; font-style: italic; letter-spacing: 2px;
+    text-transform: uppercase; white-space: nowrap;
+    background: linear-gradient(180deg, #ffffff 20%, #cfd3da 55%, #878d97);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dotsBtn { background: rgba(20,20,20,.85); border: 1.5px solid rgba(246,201,69,.7); color: #f6c945;
+    border-radius: 999px; width: 28px; height: 28px; font-size: 14px; cursor: pointer; flex: none; }
+  .nomeBtn { background: rgba(20,20,20,.85); color: #f6c945; border: 1.5px solid rgba(246,201,69,.7);
+    border-radius: 999px; padding: 7px 24px; font-size: 14px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+
+  /* ---------- mês ---------- */
+  .monthNav { display: flex; align-items: center; gap: 10px; margin: 12px 0 14px; }
+  .navBtn { width: 46px; height: 46px; border-radius: 50%; flex: none; cursor: pointer;
+    background: radial-gradient(circle at 35% 30%, #2b2b2b, #0a0a0a);
+    border: 2px solid #d9a521; color: #f6c945; font-size: 25px; line-height: 1;
+    box-shadow: 0 0 10px rgba(246,201,69,.35), inset 0 0 8px rgba(0,0,0,.8); }
+  .monthPill { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px;
+    background: linear-gradient(180deg, #1d1d1d, #0a0a0a);
+    border: 1.5px solid rgba(246,201,69,.75); border-radius: 999px; padding: 11px 10px;
+    box-shadow: 0 0 14px rgba(246,201,69,.18), inset 0 1px 0 rgba(255,255,255,.08); }
+  .monthPill .cal { font-size: 18px; filter: sepia(1) saturate(3) hue-rotate(5deg); }
+  .mTitle { font-size: 19px; font-weight: 700; white-space: nowrap; }
+
+  /* ---------- cartões ganhos/gastos ---------- */
   .cards { display: flex; gap: 12px; }
-  .card { flex: 1; border-radius: 16px; padding: 14px 16px; min-width: 0; }
-  .card.ganho { background: rgba(21,128,61,.92); }
-  .card.gasto { background: rgba(185,28,28,.92); }
-  .card .lbl { font-size: 14px; font-weight: 700; letter-spacing: .5px; opacity: .95; text-transform: uppercase; }
-  .card .val { font-size: 27px; font-weight: 800; margin-top: 4px; word-break: break-all; }
-  .saldo { text-align: center; font-size: 17px; margin: 14px 0 4px; }
-  .saldo b.pos { color: #4ade80; } .saldo b.neg { color: #f87171; }
-  .bigBtns { display: flex; gap: 12px; margin: 12px 0 6px; }
-  .bigBtn { flex: 1; border: none; border-radius: 999px; padding: 15px 10px; font-size: 18px; font-weight: 700; color: #fff; cursor: pointer; }
-  .bigBtn.ganho { background: #16a34a; } .bigBtn.gasto { background: #dc2626; }
-  h2.sec { font-size: 17px; margin: 22px 0 8px; }
-  .bdRow { display: flex; align-items: center; gap: 8px; padding: 5px 2px; font-size: 16px; }
-  .bdRow .nm { text-transform: uppercase; font-weight: 600; letter-spacing: .3px; }
-  .bdRow .vl { margin-left: auto; font-weight: 700; }
-  .bdRow .vl.gasto { color: #f87171; } .bdRow .vl.ganho { color: #4ade80; }
+  .card { flex: 1; min-width: 0; position: relative; overflow: hidden; border-radius: 18px; padding: 13px 14px 15px; }
+  .card.ganho { background: linear-gradient(155deg, #23e56f 0%, #08b84b 42%, #04662a 100%);
+    border: 1.5px solid #3dff85;
+    box-shadow: 0 0 18px rgba(20,255,120,.35), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -14px 24px rgba(0,0,0,.28); }
+  .card.gasto { background: linear-gradient(155deg, #ff6a5e 0%, #e5101f 42%, #6d040f 100%);
+    border: 1.5px solid #ff7a6a;
+    box-shadow: 0 0 18px rgba(255,60,50,.35), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -14px 24px rgba(0,0,0,.3); }
+  .card .top { display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
+  .card .icoBag { width: 33px; height: 39px; object-fit: contain; flex: none; }
+  .card .icoCoins { width: 42px; height: 40px; object-fit: contain; flex: none; }
+  .card .lbl { font-size: 19px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+  .card.ganho .lbl { color: #46ff8d; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+  .card.gasto .lbl { color: #ff6f61; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+  .card .val { position: relative; z-index: 1; margin-top: 7px; color: #fff; font-weight: 800;
+    font-size: clamp(18px, 5.5vw, 28px); letter-spacing: -.3px; white-space: nowrap;
+    text-shadow: 0 2px 4px rgba(0,0,0,.4); }
+  .flourish { position: absolute; right: 3px; bottom: 1px; width: 88px; height: 58px; opacity: .92; pointer-events: none; }
+
+  /* ---------- saldo ---------- */
+  .saldo { display: flex; align-items: center; gap: 8px; margin: 14px 0 4px;
+    background: linear-gradient(180deg, #1a1a1a, #090909);
+    border: 1.5px solid rgba(246,201,69,.8); border-radius: 14px; padding: 10px 14px;
+    box-shadow: 0 0 14px rgba(246,201,69,.20), inset 0 0 18px rgba(0,0,0,.6); }
+  .saldo .sIco { width: 21px; height: 25px; object-fit: contain; flex: none; }
+  .saldo .sLbl { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .saldo .sVal { margin-left: auto; font-size: 19px; font-weight: 800; white-space: nowrap; }
+  .saldo .sVal.pos { color: #2bff7e; } .saldo .sVal.neg { color: #ff5347; }
+
+  /* ---------- botões + Ganho / + Gasto ---------- */
+  .bigBtns { display: flex; gap: 12px; margin: 12px 0 2px; }
+  .bigBtn { flex: 1; min-width: 0; border-radius: 999px; padding: 11px 8px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-size: 18px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .bigBtn .plus { font-size: 24px; font-weight: 800; line-height: 1; }
+  .bigBtn .bBag { width: 25px; height: 30px; object-fit: contain; }
+  .bigBtn .bCoins { width: 33px; height: 31px; object-fit: contain; }
+  .bigBtn.ganho { background: linear-gradient(180deg, #2bf077, #09b44a 55%, #057a30);
+    border: 1.5px solid #3dff85;
+    box-shadow: 0 0 16px rgba(20,255,120,.35), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -10px 18px rgba(0,0,0,.25); }
+  .bigBtn.gasto { background: linear-gradient(180deg, #ff7a6a, #e5101f 55%, #8f0714);
+    border: 1.5px solid #ff8a7a;
+    box-shadow: 0 0 16px rgba(255,60,50,.35), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -10px 18px rgba(0,0,0,.28); }
+
+  /* ---------- painéis dourados ---------- */
+  .panel2 { background: linear-gradient(180deg, rgba(24,24,24,.96), rgba(8,8,8,.97));
+    border: 1.5px solid rgba(246,201,69,.65); border-radius: 18px; padding: 14px 16px 10px;
+    margin: 16px 0 0; box-shadow: 0 0 16px rgba(246,201,69,.12), inset 0 0 26px rgba(0,0,0,.5); }
+  .panelHead { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+  .panelHead .pIco { display: flex; align-items: center; flex: none; }
+  .panelHead .pIco img { height: 23px; object-fit: contain; }
+  .panelHead h2 { font-size: 17.5px; color: #f6c945; margin: 0; font-weight: 800; white-space: nowrap; }
+  .panelHead .line { flex: 1; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, rgba(246,201,69,.9), rgba(246,201,69,.04)); }
+  .bdRow { display: flex; align-items: center; gap: 10px; padding: 8px 2px; font-size: 16.5px;
+    border-bottom: 1px solid rgba(255,255,255,.06); }
+  .bdRow:last-child { border-bottom: none; }
+  .bdRow .e { font-size: 21px; width: 27px; text-align: center; flex: none; }
+  .bdRow .nm { text-transform: uppercase; font-weight: 600; letter-spacing: .3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bdRow .vl { margin-left: auto; font-weight: 800; white-space: nowrap; }
+  .bdRow .vl.gasto { color: #ff5347; } .bdRow .vl.ganho { color: #2bff7e; }
   .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; flex: none; }
   .empty { opacity: .75; font-size: 15px; padding: 6px 2px; }
-  .chartWrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+  /* ---------- gráfico (linha que abre) ---------- */
+  .chartToggle { width: 100%; display: flex; align-items: center; gap: 9px; margin-top: 16px;
+    background: linear-gradient(180deg, rgba(24,24,24,.96), rgba(8,8,8,.97));
+    border: 1.5px solid rgba(246,201,69,.65); border-radius: 14px; padding: 14px 16px;
+    color: #fff; font-size: 16.5px; font-weight: 700; cursor: pointer; text-align: left;
+    box-shadow: 0 0 16px rgba(246,201,69,.12); }
+  .chartToggle .arr { margin-left: auto; color: #f6c945; font-size: 23px; line-height: 1; }
+  .chartWrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 6px; }
   .legend { width: 100%; }
-  .txList { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.22); }
-  .txRow { display: grid; grid-template-columns: 1fr 3.1rem 8.6rem 2rem; align-items: center;
-    padding: 9px 10px; column-gap: 6px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,.28); }
-  .txRow:last-child { border-bottom: none; }
-  .txRow:nth-child(odd) { background: rgba(255,255,255,.20); }
-  .txRow:nth-child(even) { background: rgba(0,0,0,.38); }
-  .txRow .cat { text-transform: uppercase; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .txRow .dt { text-align: right; opacity: .85; font-size: 14px; }
-  .txRow .vl { text-align: right; font-weight: 700; font-size: 15px; }
-  .txRow .vl.gasto { color: #fca5a5; } .txRow .vl.ganho { color: #86efac; }
-  .txRow .dots { background: transparent; border: none; color: #fff; font-size: 17px; cursor: pointer; padding: 2px; }
-  .txMenu { grid-column: 1 / -1; display: flex; gap: 8px; padding-top: 6px; }
-  .dangerBtn { background: #dc2626; color: #fff; border: none; border-radius: 999px; padding: 7px 18px; font-weight: 700; cursor: pointer; }
-  .ghostBtn { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
-  .panel { background: rgba(18,18,26,.96); border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 16px; margin: 14px 0; }
-  .panel h3 { margin: 0 0 12px; font-size: 17px; }
+
+  /* ---------- barra de abas ---------- */
+  .tabBar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: linear-gradient(180deg, rgba(16,16,16,.97), #000);
+    border-top: 1.5px solid rgba(246,201,69,.55); box-shadow: 0 -6px 24px rgba(246,201,69,.12); }
+  .tabBarIn { max-width: 560px; margin: 0 auto; display: flex; }
+  .tabBtn { flex: 1; background: none; border: none; color: #9a917c; cursor: pointer;
+    padding: 9px 0 13px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 12.5px; font-weight: 600; position: relative; }
+  .tabBtn svg { width: 25px; height: 25px; }
+  .tabBtn.on { color: #ffd23e; }
+  .tabBtn.on::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: 3px; width: 54px; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, rgba(255,210,62,0), #ffd23e, rgba(255,210,62,0));
+    box-shadow: 0 0 12px 3px rgba(255,210,62,.55); }
+
+  /* ---------- painéis de formulário / ajustes ---------- */
+  .panel { background: linear-gradient(180deg, rgba(24,24,24,.97), rgba(8,8,8,.98));
+    border: 1.5px solid rgba(246,201,69,.55); border-radius: 16px; padding: 16px; margin: 14px 0;
+    box-shadow: 0 0 16px rgba(246,201,69,.10), inset 0 0 26px rgba(0,0,0,.5); }
+  .panel h3 { margin: 0 0 12px; font-size: 17px; color: #f6c945; }
   .hidden { display: none !important; }
   label.f { display: block; font-size: 14px; opacity: .85; margin: 10px 0 5px; }
   input[type=text], input[type=number], input[type=password], input[type=color] {
-    width: 100%; background: #0c0c12; border: 1px solid rgba(255,255,255,.3); color: #fff;
+    width: 100%; background: #0c0c0c; border: 1px solid rgba(246,201,69,.4); color: #fff;
     border-radius: 10px; padding: 12px; font-size: 17px; }
   input[type=color] { height: 48px; padding: 4px; }
   .kindToggle { display: flex; gap: 10px; }
   .kindToggle button { flex: 1; border-radius: 999px; padding: 12px; font-size: 16px; font-weight: 700; cursor: pointer;
     background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.35); }
-  .kindToggle button.selG { background: #16a34a; border-color: #16a34a; }
-  .kindToggle button.selR { background: #dc2626; border-color: #dc2626; }
+  .kindToggle button.selG { background: linear-gradient(180deg, #2bf077, #09b44a 55%, #057a30); border-color: #3dff85; }
+  .kindToggle button.selR { background: linear-gradient(180deg, #ff7a6a, #e5101f 55%, #8f0714); border-color: #ff8a7a; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .chip { border: 2px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff;
+  .chip { border: 2px solid rgba(246,201,69,.4); background: rgba(255,255,255,.06); color: #fff;
     border-radius: 999px; padding: 9px 14px; font-size: 15px; cursor: pointer; text-transform: uppercase; font-weight: 600; }
-  .chip.sel { background: #fff; color: #111; border-color: #fff; }
+  .chip.sel { background: linear-gradient(180deg, #ffe066, #f0b41c); color: #221a00; border-color: #ffd23e; }
   .chip.add { border-style: dashed; }
   .formBtns { display: flex; gap: 10px; margin-top: 16px; }
-  .saveBtn { flex: 1; background: #fff; color: #111; border: none; border-radius: 999px; padding: 13px; font-size: 16px; font-weight: 800; cursor: pointer; }
-  .cancelBtn { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 13px 20px; font-size: 16px; cursor: pointer; }
-  .menuToggle { width: 100%; background: rgba(18,18,26,.94); color: #fff; border: 1px solid rgba(255,255,255,.22);
-    border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 700; text-align: left; cursor: pointer;
+  .saveBtn { flex: 1; background: linear-gradient(180deg, #ffe066, #f0b41c); color: #221a00; border: none;
+    border-radius: 999px; padding: 13px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .cancelBtn { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4);
+    border-radius: 999px; padding: 13px 20px; font-size: 16px; cursor: pointer; }
+  .smallBtn { background: rgba(20,20,20,.9); color: #fff; border: 1px solid rgba(246,201,69,.45);
+    border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
+  .dangerBtn { background: #dc2626; color: #fff; border: none; border-radius: 999px; padding: 7px 18px; font-weight: 700; cursor: pointer; }
+  .ghostBtn { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+  .menuToggle { width: 100%; background: rgba(14,14,14,.96); color: #fff; border: 1.5px solid rgba(246,201,69,.5);
+    border-radius: 14px; padding: 15px 16px; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer;
     display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; letter-spacing: .5px; }
-  .catRow { display: flex; align-items: center; gap: 8px; padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .catRow { display: flex; align-items: center; gap: 8px; padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,.12); }
   .catRow .nm { text-transform: uppercase; font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .catRow .sp { margin-left: auto; display: flex; gap: 6px; flex: none; }
-  .miniBtn { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.3);
+  .miniBtn { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(246,201,69,.4);
     border-radius: 999px; padding: 7px 12px; font-size: 14px; cursor: pointer; }
   .miniBtn.red { color: #fca5a5; }
-  .addCatBtn { width: 100%; margin-top: 12px; background: rgba(255,255,255,.12); color: #fff;
-    border: 1px dashed rgba(255,255,255,.45); border-radius: 999px; padding: 11px; font-size: 15px; font-weight: 700; cursor: pointer; }
-  .photoBtns { display: flex; gap: 10px; margin-top: 26px; }
+  .addCatBtn { width: 100%; margin-top: 12px; background: rgba(255,255,255,.08); color: #fff;
+    border: 1px dashed rgba(246,201,69,.55); border-radius: 999px; padding: 11px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .photoBtns { display: flex; gap: 10px; margin-top: 18px; }
   .photoBtns button { flex: 1; border-radius: 999px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; }
-  .photoBtns .swap { background: #fff; color: #111; border: none; }
-  .photoBtns .rem { background: rgba(18,18,26,.9); color: #f87171; border: 1px solid rgba(255,255,255,.3); }
+  .photoBtns .swap { background: linear-gradient(180deg, #ffe066, #f0b41c); color: #221a00; border: none; }
+  .photoBtns .rem { background: rgba(14,14,14,.92); color: #f87171; border: 1px solid rgba(255,255,255,.3); }
   .hint { font-size: 13px; opacity: .7; text-align: center; margin-top: 10px; }
+  .verMark { text-align: center; font-size: 12px; color: rgba(246,201,69,.55); letter-spacing: 1.5px; margin-top: 16px; }
+
+  /* ---------- lançamentos ---------- */
+  h2.sec { font-size: 17px; margin: 20px 0 8px; color: #f6c945; }
+  .txList { border-radius: 12px; overflow: hidden; border: 1.5px solid rgba(246,201,69,.4); }
+  .txRow { display: grid; grid-template-columns: 1fr 3.1rem 8.6rem 2rem; align-items: center;
+    padding: 9px 10px; column-gap: 6px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,.16); }
+  .txRow:last-child { border-bottom: none; }
+  .txRow:nth-child(odd) { background: rgba(255,255,255,.07); }
+  .txRow:nth-child(even) { background: rgba(0,0,0,.45); }
+  .txRow .cat { text-transform: uppercase; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .txRow .dt { text-align: right; opacity: .85; font-size: 14px; }
+  .txRow .vl { text-align: right; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .txRow .vl.gasto { color: #fca5a5; } .txRow .vl.ganho { color: #86efac; }
+  .txRow .dots { background: transparent; border: none; color: #fff; font-size: 17px; cursor: pointer; padding: 2px; }
+  .txMenu { grid-column: 1 / -1; display: flex; gap: 8px; padding-top: 6px; }
+
+  /* ---------- resumo / relatórios ---------- */
+  .repRow { padding: 10px 2px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .repRow:last-child { border-bottom: none; }
+  .repRow .repT { font-weight: 800; text-transform: capitalize; margin-bottom: 4px; }
+  .repRow .repV { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14.5px; }
+  .repV .g { color: #2bff7e; font-weight: 700; } .repV .r { color: #ff5347; font-weight: 700; }
+  .repV .s { margin-left: auto; font-weight: 800; }
+  .repV .s.pos { color: #2bff7e; } .repV .s.neg { color: #ff5347; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>MEU CONTROLE 💰</h1>
+  <div class="brandBox">
+    <img class="brandImg" src="header-marca.jpg" alt="MEU CONTROLE">
+    <button class="gearHot" id="gearBtn" aria-label="Ajustes" title="Ajustes"></button>
+  </div>
   <div class="nameArea" id="nameArea"></div>
 
-  <!-- Painel: nome -->
-  <div class="panel hidden" id="namePanel">
-    <h3>Seu nome</h3>
-    <label class="f">Nome (aparece em maiúsculas, centralizado)</label>
-    <input type="text" id="nameInput" maxlength="30" placeholder="Ex.: LOY">
-    <div class="formBtns">
-      <button class="saveBtn" id="nameSave">Salvar</button>
-      <button class="cancelBtn" id="nameClear">Apagar nome</button>
-      <button class="cancelBtn" id="nameCancel">Cancelar</button>
-    </div>
-  </div>
+  <!-- Painel de ajustes (abre na engrenagem) -->
+  <div class="panel hidden" id="settingsPanel">
+    <h3>⚙️ Ajustes</h3>
 
-  <div class="monthNav">
-    <button class="navBtn" id="prevMonth" aria-label="Mês anterior">‹</button>
-    <div class="mTitle" id="monthTitle"></div>
-    <button class="navBtn" id="nextMonth" aria-label="Próximo mês">›</button>
-  </div>
-
-  <div class="cards">
-    <div class="card ganho"><div class="lbl">💰 Ganhos</div><div class="val" id="totGanho">US$ 0,00</div></div>
-    <div class="card gasto"><div class="lbl">💸 Gastos</div><div class="val" id="totGasto">US$ 0,00</div></div>
-  </div>
-  <div class="saldo" id="saldoLine"></div>
-
-  <div class="bigBtns">
-    <button class="bigBtn ganho" id="btnNewGanho">+ 💰 Ganho</button>
-    <button class="bigBtn gasto" id="btnNewGasto">+ 💸 Gasto</button>
-  </div>
-
-  <!-- Formulário de lançamento -->
-  <div class="panel hidden" id="txPanel">
-    <h3 id="txPanelTitle">Novo lançamento</h3>
-    <div class="kindToggle">
-      <button id="kindGanho">💰 Ganho</button>
-      <button id="kindGasto">💸 Gasto</button>
-    </div>
-    <label class="f">Valor (US$) 💵</label>
-    <input type="number" id="txAmount" inputmode="decimal" min="0" step="0.01" placeholder="0,00">
-    <label class="f">Categoria</label>
-    <div class="chips" id="txChips"></div>
-    <div class="hidden" id="quickCatBox" style="margin-top:12px">
-      <label class="f">Nome da nova categoria</label>
-      <input type="text" id="quickCatName" maxlength="24" placeholder="Ex.: TRANSPORTE">
-      <label class="f">Emoji</label>
-      <input type="text" id="quickCatEmoji" maxlength="4" placeholder="Ex.: 🚌">
+    <div class="hidden" id="namePanel">
+      <label class="f">Seu nome (aparece em maiúsculas, centralizado)</label>
+      <input type="text" id="nameInput" maxlength="30" placeholder="Ex.: LOY 244">
       <div class="formBtns">
-        <button class="saveBtn" id="quickCatCreate">Criar e usar aqui</button>
-        <button class="cancelBtn" id="quickCatCancel">Cancelar</button>
+        <button class="saveBtn" id="nameSave">Salvar</button>
+        <button class="cancelBtn" id="nameClear">Apagar nome</button>
+        <button class="cancelBtn" id="nameCancel">Cancelar</button>
       </div>
     </div>
-    <div class="formBtns">
-      <button class="saveBtn" id="txSave">Salvar</button>
-      <button class="cancelBtn" id="txCancel">Cancelar</button>
-    </div>
-    <p class="hint">A data entra automática: hoje. Sem campo de descrição.</p>
-  </div>
 
-  <h2 class="sec">💸 Gastos por categoria</h2>
-  <div id="bdGasto"></div>
-  <h2 class="sec">💰 Ganhos por categoria</h2>
-  <div id="bdGanho"></div>
-
-  <h2 class="sec">📊 Gráfico de gastos</h2>
-  <div class="chartWrap">
-    <div id="pieBox"></div>
-    <div class="legend" id="pieLegend"></div>
-  </div>
-
-  <h2 class="sec" id="txListTitle">Lançamentos</h2>
-  <div class="txList" id="txList"></div>
-  <p class="hint">Toque em um lançamento para editar.</p>
-
-  <div style="margin-top:24px">
     <button class="menuToggle" id="catMenuToggle"><span>🗂️ CATEGORIAS</span><span id="catMenuArrow">▸ Abrir</span></button>
-    <div class="panel hidden" id="catPanel" style="margin-top:10px">
+    <div class="hidden" id="catPanel" style="margin-top:12px">
       <h3>💸 Categorias de gastos</h3>
       <div id="catListGasto"></div>
       <button class="addCatBtn" data-addcat="gasto">+ Adicionar categoria</button>
@@ -215,21 +282,170 @@
         </div>
       </div>
     </div>
+
+    <div class="photoBtns">
+      <button class="swap" id="btnSwapPhoto">📷 Trocar a foto</button>
+      <button class="rem" id="btnRemovePhoto">Remover foto</button>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" class="hidden">
+    <p class="hint">Seus dados ficam salvos neste aparelho (navegador).</p>
+    <div class="verMark">MEU CONTROLE • v3</div>
   </div>
 
-  <div class="photoBtns">
-    <button class="swap" id="btnSwapPhoto">📷 Trocar a foto</button>
-    <button class="rem" id="btnRemovePhoto">Remover foto</button>
-  </div>
-  <input type="file" id="photoInput" accept="image/*" class="hidden">
-  <p class="hint">Seus dados ficam salvos neste aparelho (navegador).</p>
+  <!-- ============ INÍCIO ============ -->
+  <section id="view-inicio">
+    <div class="monthNav">
+      <button class="navBtn" id="prevMonth" aria-label="Mês anterior">‹</button>
+      <div class="monthPill"><span class="cal">📅</span><span class="mTitle" id="monthTitle"></span></div>
+      <button class="navBtn" id="nextMonth" aria-label="Próximo mês">›</button>
+    </div>
+
+    <div class="cards">
+      <div class="card ganho">
+        <div class="top"><img class="icoBag" src="icon-bag.png" alt=""><span class="lbl">Ganhos</span></div>
+        <div class="val" id="totGanho">US$ 0,00</div>
+        <svg class="flourish" viewBox="0 0 96 62" aria-hidden="true">
+          <g fill="#2bff7e" opacity=".85">
+            <rect x="6" y="44" width="10" height="14" rx="1.5"/><rect x="22" y="38" width="10" height="20" rx="1.5"/>
+            <rect x="38" y="31" width="10" height="27" rx="1.5"/><rect x="54" y="23" width="10" height="35" rx="1.5"/>
+            <rect x="70" y="13" width="10" height="45" rx="1.5"/>
+          </g>
+          <polyline points="8,40 26,32 44,25 62,15 84,5" fill="none" stroke="#2bff7e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M76,3 L88,2 L86,13 Z" fill="#2bff7e"/>
+        </svg>
+      </div>
+      <div class="card gasto">
+        <div class="top"><img class="icoCoins" src="icon-coins.png" alt=""><span class="lbl">Gastos</span></div>
+        <div class="val" id="totGasto">US$ 0,00</div>
+        <svg class="flourish" viewBox="0 0 96 62" aria-hidden="true">
+          <g fill="#ff7a6a" opacity=".85">
+            <rect x="6" y="44" width="10" height="14" rx="1.5"/><rect x="22" y="38" width="10" height="20" rx="1.5"/>
+            <rect x="38" y="31" width="10" height="27" rx="1.5"/><rect x="54" y="23" width="10" height="35" rx="1.5"/>
+            <rect x="70" y="13" width="10" height="45" rx="1.5"/>
+          </g>
+          <polyline points="8,40 26,32 44,25 62,15 84,5" fill="none" stroke="#ff7a6a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M76,3 L88,2 L86,13 Z" fill="#ff7a6a"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="saldo" id="saldoLine"></div>
+
+    <div class="bigBtns">
+      <button class="bigBtn ganho" id="btnNewGanho"><span class="plus">+</span><img class="bBag" src="icon-bag.png" alt="">Ganho</button>
+      <button class="bigBtn gasto" id="btnNewGasto"><span class="plus">+</span><img class="bCoins" src="icon-coins.png" alt="">Gasto</button>
+    </div>
+
+    <!-- Formulário de lançamento -->
+    <div class="panel hidden" id="txPanel">
+      <h3 id="txPanelTitle">Novo lançamento</h3>
+      <div class="kindToggle">
+        <button id="kindGanho">💰 Ganho</button>
+        <button id="kindGasto">💸 Gasto</button>
+      </div>
+      <label class="f">Valor (US$) 💵</label>
+      <input type="number" id="txAmount" inputmode="decimal" min="0" step="0.01" placeholder="0,00">
+      <label class="f">Categoria</label>
+      <div class="chips" id="txChips"></div>
+      <div class="hidden" id="quickCatBox" style="margin-top:12px">
+        <label class="f">Nome da nova categoria</label>
+        <input type="text" id="quickCatName" maxlength="24" placeholder="Ex.: TRANSPORTE">
+        <label class="f">Emoji</label>
+        <input type="text" id="quickCatEmoji" maxlength="4" placeholder="Ex.: 🚌">
+        <div class="formBtns">
+          <button class="saveBtn" id="quickCatCreate">Criar e usar aqui</button>
+          <button class="cancelBtn" id="quickCatCancel">Cancelar</button>
+        </div>
+      </div>
+      <div class="formBtns">
+        <button class="saveBtn" id="txSave">Salvar</button>
+        <button class="cancelBtn" id="txCancel">Cancelar</button>
+      </div>
+      <p class="hint">A data entra automática: hoje. Sem campo de descrição.</p>
+    </div>
+
+    <div class="panel2">
+      <div class="panelHead">
+        <span class="pIco"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><g fill="#f6c945"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></g></svg></span>
+        <h2>Gastos por categoria</h2><span class="line"></span>
+      </div>
+      <div id="bdGasto"></div>
+    </div>
+
+    <div class="panel2">
+      <div class="panelHead">
+        <span class="pIco"><img src="icon-coins.png" alt=""></span>
+        <h2>Ganhos por categoria</h2><span class="line"></span>
+      </div>
+      <div id="bdGanho"></div>
+    </div>
+
+    <button class="chartToggle" id="chartToggle">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><g fill="#f6c945"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></g></svg>
+      <span>Gráfico de gastos</span><span class="arr" id="chartArrow">›</span>
+    </button>
+    <div class="panel2 hidden" id="chartBox" style="margin-top:10px">
+      <div class="chartWrap">
+        <div id="pieBox"></div>
+        <div class="legend" id="pieLegend"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESUMO ============ -->
+  <section id="view-resumo" class="hidden">
+    <div class="panel2">
+      <div class="panelHead">
+        <span class="pIco"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><g fill="#f6c945"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></g></svg></span>
+        <h2 id="resumoTitle">Resumo do mês</h2><span class="line"></span>
+      </div>
+      <div id="resumoBox"></div>
+    </div>
+  </section>
+
+  <!-- ============ HISTÓRICO ============ -->
+  <section id="view-historico" class="hidden">
+    <h2 class="sec" id="txListTitle">Lançamentos</h2>
+    <div class="txList" id="txList"></div>
+    <p class="hint">Toque em um lançamento para editar. O mês é o mesmo da tela inicial.</p>
+  </section>
+
+  <!-- ============ RELATÓRIOS ============ -->
+  <section id="view-relatorios" class="hidden">
+    <div class="panel2">
+      <div class="panelHead">
+        <span class="pIco"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9V3z" fill="#f6c945"/><path d="M14.5 2.6A9 9 0 0 1 21.4 9.5H14.5V2.6z" fill="#f6c945" opacity=".65"/></svg></span>
+        <h2>Relatórios por mês</h2><span class="line"></span>
+      </div>
+      <div id="reportBox"></div>
+    </div>
+  </section>
 </div>
+
+<nav class="tabBar"><div class="tabBarIn">
+  <button class="tabBtn on" data-view="inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.8V20h11.6V9.8"/><path d="M10 20v-5h4v5"/></svg>
+    <span>Início</span>
+  </button>
+  <button class="tabBtn" data-view="resumo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20v-6"/><path d="M12 20V5"/><path d="M19 20v-9"/><path d="M3.5 20h17"/></svg>
+    <span>Resumo</span>
+  </button>
+  <button class="tabBtn" data-view="historico">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3.5v4M16 3.5v4"/></svg>
+    <span>Histórico</span>
+  </button>
+  <button class="tabBtn" data-view="relatorios">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12V3.5z"/><path d="M14.8 2.8a8.5 8.5 0 0 1 6.4 6.4h-6.4V2.8z"/></svg>
+    <span>Relatórios</span>
+  </button>
+</div></nav>
 
 <script>
 "use strict";
 var LS_KEY = "meuControlePublicoV1";
-var DEFAULT_BG = "https://i.pinimg.com/736x/fc/f3/11/fcf311a8e7a1535d0588fb1176aca7ca.jpg";
 var MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var MONTHS_TITLE = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 
 function defaultCats() {
   return {
@@ -237,6 +453,7 @@ function defaultCats() {
       {name:"CARRO", emoji:"🚗", color:"#3b82f6"},
       {name:"CASA", emoji:"🏠", color:"#14b8a6"},
       {name:"ALIMENTAÇÃO", emoji:"🍽️", color:"#f97316"},
+      {name:"CONTAS", emoji:"🪙", color:"#f59e0b"},
       {name:"SAÚDE", emoji:"💊", color:"#ec4899"},
       {name:"LAZER", emoji:"🎉", color:"#a855f7"},
       {name:"BOLÃO", emoji:"⚽", color:"#eab308"},
@@ -268,10 +485,38 @@ function todayStr() { var d = new Date(); return d.getFullYear() + "-" + String(
 function ddmm(iso) { var p = String(iso).split("-"); return p.length === 3 ? p[2] + "/" + p[1] : ""; }
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
+/* Categorias da referência (CONTAS nos gastos; SALÁRIO/TRABALHO EXTRA nos ganhos):
+   entram de forma ADITIVA em quem já tem dados salvos — nada é removido. */
+(function ensureCats() {
+  var changed = false, i;
+  var g = S.cats.gasto, hasContas = false;
+  for (i = 0; i < g.length; i++) if (g[i].name === "CONTAS") hasContas = true;
+  if (!hasContas) {
+    var idx = -1;
+    for (i = 0; i < g.length; i++) if (g[i].name === "ALIMENTAÇÃO") idx = i;
+    var conta = { name: "CONTAS", emoji: "🪙", color: "#f59e0b" };
+    if (idx >= 0) g.splice(idx + 1, 0, conta); else g.push(conta);
+    changed = true;
+  }
+  var gn = S.cats.ganho;
+  var seed = [["TRABALHO EXTRA", "💼", "#14b8a6"], ["SALÁRIO", "💰", "#22c55e"]];
+  seed.forEach(function (p) {
+    var has = false;
+    gn.forEach(function (c) { if (c.name === p[0]) has = true; });
+    if (!has) { gn.unshift({ name: p[0], emoji: p[1], color: p[2] }); changed = true; }
+  });
+  if (changed) save();
+})();
+
 /* ---------- fundo ---------- */
 function applyBg() {
-  var url = S.customBg ? S.customBg : DEFAULT_BG;
-  document.body.style.setProperty("--bgimg", "url('" + url + "')");
+  if (S.customBg) {
+    document.body.style.setProperty("--bgimg", "url('" + S.customBg + "')");
+    document.body.classList.add("hasPhoto");
+  } else {
+    document.body.style.removeProperty("--bgimg");
+    document.body.classList.remove("hasPhoto");
+  }
 }
 $("btnSwapPhoto").addEventListener("click", function () { requireUnlock(function () { $("photoInput").click(); }); });
 $("btnRemovePhoto").addEventListener("click", function () {
@@ -296,6 +541,14 @@ $("photoInput").addEventListener("change", function () {
 /* ---------- edição liberada (sem PIN) ---------- */
 function requireUnlock(cb) { cb(); }
 
+/* ---------- engrenagem: painel de ajustes ---------- */
+$("gearBtn").addEventListener("click", function () {
+  var p = $("settingsPanel");
+  var nowHidden = p.classList.toggle("hidden");
+  if (nowHidden) { $("namePanel").classList.add("hidden"); }
+  else { p.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+});
+
 /* ---------- nome do dono ---------- */
 function renderName() {
   var a = $("nameArea");
@@ -310,6 +563,7 @@ function renderName() {
 }
 function openNameEditor() {
   requireUnlock(function () {
+    $("settingsPanel").classList.remove("hidden");
     $("nameInput").value = S.ownerName || "";
     $("namePanel").classList.remove("hidden");
     $("namePanel").scrollIntoView({behavior: "smooth", block: "center"});
@@ -324,6 +578,28 @@ $("nameClear").addEventListener("click", function () {
   $("namePanel").classList.add("hidden"); renderName(); renderSaldo();
 });
 $("nameCancel").addEventListener("click", function () { $("namePanel").classList.add("hidden"); });
+
+/* ---------- abas ---------- */
+var curView = "inicio";
+function showView(v) {
+  curView = v;
+  ["inicio", "resumo", "historico", "relatorios"].forEach(function (n) {
+    $("view-" + n).classList.toggle("hidden", n !== v);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".tabBtn"), function (b) {
+    b.classList.toggle("on", b.getAttribute("data-view") === v);
+  });
+  window.scrollTo(0, 0);
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tabBtn"), function (b) {
+  b.addEventListener("click", function () { showView(b.getAttribute("data-view")); });
+});
+
+/* ---------- gráfico: abre e fecha ---------- */
+$("chartToggle").addEventListener("click", function () {
+  var open = $("chartBox").classList.toggle("hidden") === false;
+  $("chartArrow").textContent = open ? "⌄" : "›";
+});
 
 /* ---------- mês / totais ---------- */
 var nowD = new Date();
@@ -343,7 +619,7 @@ function catOf(kind, name) {
   return { name: name, emoji: "📦", color: "#6b7280" };
 }
 function renderMonth() {
-  $("monthTitle").textContent = MONTHS[viewM] + " de " + viewY;
+  $("monthTitle").textContent = MONTHS_TITLE[viewM] + " De " + viewY;
   var list = monthTxs();
   $("totGanho").textContent = fmt(sumKind(list, "ganho"));
   $("totGasto").textContent = fmt(sumKind(list, "gasto"));
@@ -352,14 +628,18 @@ function renderMonth() {
   renderBreakdown(list, "ganho", "bdGanho");
   renderChart(list);
   renderTxList(list);
+  renderResumo(list);
+  renderReports();
   $("txListTitle").textContent = "Lançamentos de " + MONTHS[viewM] + " de " + viewY;
 }
 function renderSaldo(list) {
   list = list || monthTxs();
   var saldo = sumKind(list, "ganho") - sumKind(list, "gasto");
   var who = S.ownerName ? " de " + esc(S.ownerName) : "";
-  $("saldoLine").innerHTML = "💰 Saldo do mês" + who + ': <b class="' + (saldo >= 0 ? "pos" : "neg") + '">' +
-    (saldo >= 0 ? "+" : "−") + fmt(Math.abs(saldo)) + "</b>";
+  $("saldoLine").innerHTML = '<img class="sIco" src="icon-bag.png" alt="">' +
+    '<span class="sLbl">Saldo do mês' + who + ':</span>' +
+    '<span class="sVal ' + (saldo >= 0 ? "pos" : "neg") + '">' +
+    (saldo >= 0 ? "+" : "−") + fmt(Math.abs(saldo)) + "</span>";
 }
 function totalsByCat(list, kind) {
   var map = {}, order = [];
@@ -376,7 +656,7 @@ function renderBreakdown(list, kind, elId) {
   var rows = totalsByCat(list, kind), el = $(elId);
   if (!rows.length) { el.innerHTML = '<div class="empty">' + (kind === "gasto" ? "Nenhum gasto neste mês." : "Nenhum ganho neste mês.") + "</div>"; return; }
   el.innerHTML = rows.map(function (r) {
-    return '<div class="bdRow"><span>' + esc(r.cat.emoji) + '</span><span class="dot" style="background:' + esc(r.cat.color) + '"></span>' +
+    return '<div class="bdRow"><span class="e">' + esc(r.cat.emoji) + '</span>' +
       '<span class="nm">' + esc(r.name) + '</span><span class="vl ' + kind + '">' + fmt(r.total) + "</span></div>";
   }).join("");
 }
@@ -404,9 +684,50 @@ function renderChart(list) {
   box.innerHTML = '<svg width="180" height="180" viewBox="0 0 180 180">' + paths + "</svg>";
   leg.innerHTML = rows.map(function (row) {
     var pct = Math.round(row.total / total * 100);
-    return '<div class="bdRow"><span class="dot" style="background:' + esc(row.cat.color) + '"></span><span>' + esc(row.cat.emoji) +
+    return '<div class="bdRow"><span class="dot" style="background:' + esc(row.cat.color) + '"></span><span class="e">' + esc(row.cat.emoji) +
       '</span><span class="nm">' + esc(row.name) + '</span><span style="opacity:.8">' + pct + '%</span><span class="vl gasto">' + fmt(row.total) + "</span></div>";
   }).join("") + '<div class="bdRow"><span class="nm">Total de gastos no mês:</span><span class="vl gasto">' + fmt(total) + "</span></div>";
+}
+function renderResumo(list) {
+  $("resumoTitle").textContent = "Resumo de " + MONTHS[viewM] + " de " + viewY;
+  var g = sumKind(list, "ganho"), d = sumKind(list, "gasto"), s = g - d;
+  var rows = totalsByCat(list, "gasto"), maior = null;
+  rows.forEach(function (r) { if (!maior || r.total > maior.total) maior = r; });
+  var dias;
+  if (viewY === nowD.getFullYear() && viewM === nowD.getMonth()) dias = nowD.getDate();
+  else dias = new Date(viewY, viewM + 1, 0).getDate();
+  var media = dias > 0 ? d / dias : 0;
+  function row(ico, nm, val, cls) {
+    return '<div class="bdRow"><span class="e">' + ico + '</span><span class="nm">' + nm +
+      '</span><span class="vl ' + cls + '">' + val + "</span></div>";
+  }
+  $("resumoBox").innerHTML =
+    row("💰", "Ganhos no mês", fmt(g), "ganho") +
+    row("💸", "Gastos no mês", fmt(d), "gasto") +
+    row("🏦", "Saldo do mês", (s >= 0 ? "+" : "−") + fmt(Math.abs(s)), s >= 0 ? "ganho" : "gasto") +
+    row("🧾", "Lançamentos no mês", String(list.length), "") +
+    (maior ? row("🏆", "Maior gasto: " + esc(maior.name), fmt(maior.total), "gasto") : "") +
+    row("📅", "Média de gasto por dia", fmt(media), "gasto");
+}
+function renderReports() {
+  var map = {}, order = [];
+  S.txs.forEach(function (t) {
+    var p = String(t.date).split("-");
+    if (p.length < 2) return;
+    var k = p[0] + "-" + p[1];
+    if (!(k in map)) { map[k] = { y: Number(p[0]), m: Number(p[1]), g: 0, d: 0 }; order.push(k); }
+    if (t.kind === "ganho") map[k].g += Number(t.amount) || 0;
+    else if (t.kind === "gasto") map[k].d += Number(t.amount) || 0;
+  });
+  var box = $("reportBox");
+  if (!order.length) { box.innerHTML = '<div class="empty">Nenhum lançamento ainda.</div>'; return; }
+  order.sort().reverse();
+  box.innerHTML = order.map(function (k) {
+    var r = map[k], s = r.g - r.d;
+    return '<div class="repRow"><div class="repT">' + MONTHS[r.m - 1] + " de " + r.y + '</div>' +
+      '<div class="repV"><span class="g">+ ' + fmt(r.g) + '</span><span class="r">− ' + fmt(r.d) + '</span>' +
+      '<span class="s ' + (s >= 0 ? "pos" : "neg") + '">' + (s >= 0 ? "+" : "−") + fmt(Math.abs(s)) + "</span></div></div>";
+  }).join("");
 }
 
 /* ---------- lançamentos: lista ---------- */
@@ -503,6 +824,7 @@ $("kindGanho").addEventListener("click", function () { setKind("ganho"); });
 $("kindGasto").addEventListener("click", function () { setKind("gasto"); });
 function openTxForm(txId) {
   requireUnlock(function () {
+    showView("inicio");
     openMenuTx = ""; confirmTx = ""; renderTxList();
     $("quickCatBox").classList.add("hidden");
     if (txId) {
